@@ -1,5 +1,15 @@
 #VRML_SIM R2025a utf8
 
+# Base placement transfer world (P1.3a): a table with a can near its near
+# edge, a wall along its far side, and one floor box to the robot's left.
+# This file is start A. The three starts are three files, identical but
+# for Tiago's translation and rotation; edit them together, and
+# tests/test_worlds.py fails if they drift apart:
+#   A: isfr_placement.wbt    translation 0 0 0.095      rotation 0 0 1 0
+#   B: isfr_placement_B.wbt  translation 0.3 -1.2 0.095 rotation 0 0 1 0.64
+#   C: isfr_placement_C.wbt  translation 0.5 1.6 0.095  rotation 0 0 1 -0.85
+# exercises/03-training-policies/main.py holds the same numbers.
+
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
@@ -14,23 +24,27 @@ WorldInfo {
     "ISFR base placement transfer world (P1.3a)."
   ]
   title "isfr placement"
+  basicTimeStep 32
 }
 Viewpoint {
-  orientation 0.03336967170597295 0.9530298469651569 -0.30103251619020366 0.23158738060492845
-  position -2.9512400164226666 0.800455877614138 1.6629566042692936
+  orientation 0 1 0 1.5708
+  position 1 0 6
 }
 TexturedBackground {
 }
 TexturedBackgroundLight {
 }
 Floor {
+  size 10 10
 }
 Table {
-  translation 1.9 0.46 0.18
+  translation 1.9 0 0
+  name "table"
   size 0.6 0.8 0.74
 }
 Can {
-  translation 1.66 0.43 0.991
+  translation 1.66 0 0.801
+  name "can"
 }
 SolidBox {
   translation 2.26 0 0.5
@@ -43,6 +57,9 @@ SolidBox {
   size 0.3 0.3 0.3
 }
 Tiago {
+  translation 0 0 0.095
+  rotation 0 0 1 0
+  name "TIAGo"
   controller "isfr_bridge"
   endEffectorSlot TiagoRobotiqGripper {
   }

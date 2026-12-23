@@ -51,4 +51,4 @@ ifeq ($(UNAME),Darwin)
   WEBOTS_HOME_PATH := $(WEBOTS_HOME)/Contents
 endif
 
-include $(WEBOTS_HOME)/Contents/Resources/Makefile.include
+include $(firstword $(wildcard $(WEBOTS_HOME)/Contents/Resources/Makefile.include $(WEBOTS_HOME)/resources/Makefile.include))

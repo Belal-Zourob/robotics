@@ -1,5 +1,18 @@
 #VRML_SIM R2025a utf8
 
+# Bare motor-test world: a floor and the TIAGo robot, nothing else. Use this
+# to characterise the wheels, arm joints, and gripper in isolation — there is
+# no table, no arena wall, nothing the base can foul against, so a result here
+# is the motor/controller behaviour and not a collision artefact.
+#
+# isfr_devices.wbt is the opposite: it deliberately puts a worktop and a can
+# within reach to exercise perception and grasping. Anything that needs the
+# base to move freely (turn-in-place, long drives) belongs here instead.
+#
+# PROTOs are referenced by full https:// URL pinned to R2025a and fetched from
+# GitHub on first open, cached under ~/Library/Caches/Cyberbotics/Webots — see
+# isfr_devices.wbt and CLAUDE.md for why the webots:// scheme is not used.
+
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
 EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
@@ -12,18 +25,23 @@ WorldInfo {
     "For characterising motors in isolation — no obstacles. See isfr_devices.wbt for the device world."
   ]
   title "isfr motor test"
+  basicTimeStep 32
 }
 Viewpoint {
-  orientation 0.01881278939238397 0.9405140476786894 -0.3392335553484147 0.11779220150763989
-  position -4.36590232350941 0.014193204451900268 1.3265079168835197
+  orientation 0 1 0 1.5708
+  position 0 0 4
 }
 TexturedBackground {
 }
 TexturedBackgroundLight {
 }
 Floor {
+  size 10 10
 }
 Tiago {
+  translation 0 0 0.095
+  rotation 0 0 1 0
+  name "TIAGo"
   controller "isfr_bridge"
   endEffectorSlot TiagoRobotiqGripper {
   }
