@@ -1,0 +1,54 @@
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <https://isfr.tsiogkas.me/ontology/flat#> .
+
+# The week 4 studio grown into a small flat: a hall and two corners.
+# The two corners are asserted as rooms and nothing more.
+
+:hall a isfr:Corridor ; rdfs:label "hall" .
+:kitchen_corner a isfr:Room ; rdfs:label "kitchen corner" .
+:sleeping_corner a isfr:Room ; rdfs:label "sleeping corner" .
+
+# Gap places. Each belongs to the first region its gap joins.
+:hall_door a isfr:Place ;
+    rdfs:label "hall door" ;
+    isfr:inRoom :hall ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.0 ;
+                      isfr:joins ( :hall :kitchen_corner ) ] .
+
+:arch a isfr:Place ;
+    rdfs:label "arch" ;
+    isfr:inRoom :hall ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.2 ;
+                      isfr:joins ( :hall :sleeping_corner ) ] .
+
+# Object places. Each is anchored by an object class and belongs to that
+# object's room.
+:counter_place a isfr:Place ;
+    rdfs:label "counter place" ;
+    isfr:inRoom :kitchen_corner ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:KitchenSink ] .
+
+:bed_place a isfr:Place ;
+    rdfs:label "bed place" ;
+    isfr:inRoom :sleeping_corner ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Bed ] .
+
+# Edges, each authored in one direction. A hint is the target's frame in the
+# source's frame: x metres ahead, y metres to the left, yaw in radians.
+:hall_door_to_counter_place a isfr:Edge ;
+    isfr:from :hall_door ; isfr:to :counter_place ;
+    isfr:hint [ isfr:x 2.0 ; isfr:y 0.0 ; isfr:yaw 0.0 ] .
+
+:hall_door_to_arch a isfr:Edge ;
+    isfr:from :hall_door ; isfr:to :arch ;
+    isfr:hint [ isfr:x 0.0 ; isfr:y -2.5 ; isfr:yaw 0.0 ] .
+
+:arch_to_bed_place a isfr:Edge ;
+    isfr:from :arch ; isfr:to :bed_place ;
+    isfr:hint [ isfr:x 1.38 ; isfr:y 0.6 ; isfr:yaw -1.57 ] .
+
+# A serving hatch joins the two corners: the short way, 2.0 m against 6.0 m.
+:hatch a isfr:Edge ;
+    isfr:from :bed_place ; isfr:to :counter_place ;
+    isfr:hint [ isfr:x -1.9 ; isfr:y 0.62 ; isfr:yaw 1.57 ] .

@@ -1,0 +1,18 @@
+# No pyproject.toml — see CLAUDE.md on why there is deliberately no
+# packaging in this repository. This file is lint configuration only.
+#
+# README.md promises Python 3.10+ (the venv-over-uv decision was made for
+# locked-down lab machines running whatever Python they already have).
+target-version = "py310"
+
+# docs/plans and docs/specs are dated snapshots, not live source; formatting
+# them would rewrite text that is supposed to stay as it was agreed.
+exclude = ["docs"]
+
+[lint]
+# PYI034/UP037 push every `def __enter__(self) -> "T"` towards
+# `typing.Self`, which does not exist before 3.11 — `target-version` does
+# not gate this pair (checked against ruff 0.16.5), so `ruff check --fix`
+# would otherwise apply a fix that breaks the stated 3.10 floor. Quoted
+# forward-reference return types stay the correct choice here.
+ignore = ["PYI034", "UP037"]

@@ -1,0 +1,89 @@
+Week 2 reference run, 2026-10-12, Python 3.14.7, stable-baselines3 2.9.0,
+gymnasium 1.3.0.
+The policy is pendulum-policy.zip in this directory. Each block is one run of
+20 episodes. Pendulum-v1 draws its start angle at random and no seed is fixed,
+so episode lines differ run to run; the totals have not.
+
+
+$ python main.py --run
+
+registry.load('swing-up') -> SwingUpSkill
+  preconditions: ['(not (upright ?pend))']
+  effects:       ['(upright ?pend)']
+  episode  1: success  upright for 20 consecutive ticks
+  episode  2: success  upright for 20 consecutive ticks
+  episode  3: success  upright for 20 consecutive ticks
+  episode  4: success  upright for 20 consecutive ticks
+  episode  5: success  upright for 20 consecutive ticks
+  episode  6: success  upright for 20 consecutive ticks
+  episode  7: success  upright for 20 consecutive ticks
+  episode  8: success  upright for 20 consecutive ticks
+  episode  9: success  upright for 20 consecutive ticks
+  episode 10: success  upright for 20 consecutive ticks
+  episode 11: success  upright for 20 consecutive ticks
+  episode 12: success  upright for 20 consecutive ticks
+  episode 13: success  upright for 20 consecutive ticks
+  episode 14: success  upright for 20 consecutive ticks
+  episode 15: success  upright for 20 consecutive ticks
+  episode 16: success  upright for 20 consecutive ticks
+  episode 17: success  upright for 20 consecutive ticks
+  episode 18: success  upright for 20 consecutive ticks
+  episode 19: success  upright for 20 consecutive ticks
+  episode 20: success  upright for 20 consecutive ticks
+20/20 succeeded
+
+
+$ python main.py --run-untrained
+
+registry.load('swing-up') -> SwingUpSkill
+  preconditions: ['(not (upright ?pend))']
+  effects:       ['(upright ?pend)']
+  episode  1: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  2: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  3: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  4: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  5: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  6: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  7: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  8: failure  budget of 200 ticks expired before the pendulum held upright
+  episode  9: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 10: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 11: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 12: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 13: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 14: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 15: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 16: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 17: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 18: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 19: failure  budget of 200 ticks expired before the pendulum held upright
+  episode 20: failure  budget of 200 ticks expired before the pendulum held upright
+0/20 succeeded
+
+
+$ python main.py --baseline
+
+registry.load('swing-up') -> SwingUpSkill
+  preconditions: ['(not (upright ?pend))']
+  effects:       ['(upright ?pend)']
+  episode  1: success  upright for 20 consecutive ticks
+  episode  2: success  upright for 20 consecutive ticks
+  episode  3: success  upright for 20 consecutive ticks
+  episode  4: success  upright for 20 consecutive ticks
+  episode  5: success  upright for 20 consecutive ticks
+  episode  6: success  upright for 20 consecutive ticks
+  episode  7: success  upright for 20 consecutive ticks
+  episode  8: success  upright for 20 consecutive ticks
+  episode  9: success  upright for 20 consecutive ticks
+  episode 10: success  upright for 20 consecutive ticks
+  episode 11: success  upright for 20 consecutive ticks
+  episode 12: success  upright for 20 consecutive ticks
+  episode 13: success  upright for 20 consecutive ticks
+  episode 14: success  upright for 20 consecutive ticks
+  episode 15: success  upright for 20 consecutive ticks
+  episode 16: success  upright for 20 consecutive ticks
+  episode 17: success  upright for 20 consecutive ticks
+  episode 18: success  upright for 20 consecutive ticks
+  episode 19: success  upright for 20 consecutive ticks
+  episode 20: success  upright for 20 consecutive ticks
+20/20 succeeded

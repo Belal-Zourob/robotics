@@ -1,0 +1,63 @@
+#VRML_SIM R2025a utf8
+
+# Minimal world for developing and testing isfr_bridge against every TIAGo
+# device: a robot, a worktop within reach, and nothing else. No PROTOs are
+# vendored here.
+#
+# PROTOs are referenced by full https:// URL pinned to the R2025a tag, matching
+# what Webots' own R2025a sample worlds do (see the shipped
+# projects/robots/pal_robotics/tiago/worlds/tiago.wbt). The Webots distribution
+# ships no local PROTO files at all — they are fetched on demand from GitHub and
+# cached under ~/Library/Caches/Cyberbotics/Webots — so opening this world needs
+# network access once; later opens are served from that cache offline. The
+# webots:// scheme is not used: in a standalone world it relies on a local PROTO
+# tree that a normal install does not have, and its remote fallback is broken on
+# macOS (WbUrl::combinePaths drops the rewrite after logging).
+#
+# The apartment world for the fetch scenario itself is P1.10, not this file.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/drinks/protos/Can.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago/protos/Tiago.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago_extensions/protos/TiagoRobotiqGripper.proto"
+
+WorldInfo {
+  info [
+    "ISFR development world: TIAGo with the Robotiq 2F-85 gripper, a worktop, and a can."
+    "Devices are exercised over isfr_bridge (see webots/controllers/isfr_bridge), not this file."
+  ]
+  title "isfr devices"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation 0 1 0 1.5708
+  position -0.4 0 5
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+RectangleArena {
+  floorSize 4 4
+  floorTileSize 1 1
+}
+Tiago {
+  translation -1.2 0 0.095
+  rotation 0 0 1 0
+  name "TIAGo"
+  controller "isfr_bridge"
+  endEffectorSlot TiagoRobotiqGripper {
+  }
+}
+Table {
+  translation 0.4 0 0
+  name "worktop"
+  size 0.8 1 0.74
+}
+Can {
+  translation 0.4 0 0.801
+  name "can"
+}

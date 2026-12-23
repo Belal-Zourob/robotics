@@ -1,0 +1,46 @@
+{
+  "pid": 17812,
+  "status": "complete",
+  "workers": 4,
+  "started_utc": "2026-11-28T18:50:29.811748+00:00",
+  "stages": [
+    {
+      "name": "train-placement",
+      "seconds": 4221.997504200001
+    },
+    {
+      "name": "eval-placement",
+      "seconds": 215.76578229999723
+    },
+    {
+      "name": "tolerance",
+      "seconds": 17.388864400003513
+    },
+    {
+      "name": "baseline-docking",
+      "seconds": 0,
+      "cached": true
+    },
+    {
+      "name": "train-docking",
+      "seconds": 13024.4194269
+    },
+    {
+      "name": "eval-docking",
+      "seconds": 1877.5705333000005
+    }
+  ],
+  "versions": {
+    "mujoco": "4.0.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "stable-baselines3": "2.9.2",
+    "gymnasium": "1.4.0"
+  },
+  "source_sha256": {
+    "main.py": "577ef82cfd6ec67cdd83db5c44b5c09b7684303481655c291ce657e879c51594",
+    "design.py": "fb304bc708ed5498671863cada929187eb14888d05a74fb65ab8ecb3a344cb24"
+  },
+  "current_stage": null
+}

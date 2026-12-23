@@ -1,0 +1,56 @@
+# Python
+.venv/
+venv/
+site-packages/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+/build/
+/dist/
+
+# Local settings, backups and logs
+.env
+.env.*
+!.env.example
+!.env.template
+/backups/
+*.log
+
+# Webots
+*.wbproj
+webots/controllers/*/build/
+webots/controllers/*/*.o
+webots/controllers/*/*.d
+webots/controllers/*/isfr_bridge
+webots/controllers/*/isfr_bridge.exe
+webots/controllers/*/*.dll
+
+# Ultralytics / YOLO
+runs/
+*.pt
+!weights/*.pt
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editors
+.vscode/
+.idea/
+
+# Policies trained by examples/02-rl-fundamentals and exercises/02-skill-model
+*-policy.zip
+# The instructor's reference policies are tracked and published (P1.8)
+!data/reference/week-*/*-policy.zip
+# Plots written by exercises/02-skill-model/main.py --plot
+pendulum-*.png
+# Temporary training files; keep evaluation data referenced in RESULTS.md
+/exercises/03-training-policies/out/*-checkpoint-*.zip
+/exercises/03-training-policies/out/*-smoke-*.json
+# Problems written by exercises/06-classical-planning/check.py
+exercises/06-classical-planning/out/

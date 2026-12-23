@@ -1,0 +1,30 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago/protos/Tiago.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago_extensions/protos/TiagoRobotiqGripper.proto"
+
+WorldInfo {
+  info [
+    "ISFR motor-test world: TIAGo with the Robotiq 2F-85 gripper on a bare floor."
+    "For characterising motors in isolation — no obstacles. See isfr_devices.wbt for the device world."
+  ]
+  title "isfr motor test"
+}
+Viewpoint {
+  orientation 0.01881278939238397 0.9405140476786894 -0.3392335553484147 0.11779220150763989
+  position -4.36590232350941 0.014193204451900268 1.3265079168835197
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+}
+Tiago {
+  controller "isfr_bridge"
+  endEffectorSlot TiagoRobotiqGripper {
+  }
+}

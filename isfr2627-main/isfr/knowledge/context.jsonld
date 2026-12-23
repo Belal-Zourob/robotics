@@ -1,0 +1,9 @@
+{
+	"@context": {
+		"isfr": "https://isfr.tsiogkas.me/ontology/isfr#",
+		"xsd": "http://www.w3.org/2001/XMLSchema#",
+		"x": {"@id": "isfr:x", "@type": "xsd:double"},
+		"y": {"@id": "isfr:y", "@type": "xsd:double"},
+		"yaw": {"@id": "isfr:yaw", "@type": "xsd:double"}
+	}
+}

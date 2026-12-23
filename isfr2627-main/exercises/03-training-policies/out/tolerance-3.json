@@ -1,0 +1,22 @@
+{
+  "n": 3,
+  "eligible": 3,
+  "no_placement": 0,
+  "seed": 10000,
+  "counts": {
+    "unmoved": 3,
+    "move_5cm": 3,
+    "move_10cm": 3,
+    "move_20cm": 1,
+    "turn_5deg": 3,
+    "turn_10deg": 3
+  },
+  "percent": {
+    "unmoved": 100.0,
+    "move_5cm": 100.0,
+    "move_10cm": 100.0,
+    "move_20cm": 33.333333333333336,
+    "turn_5deg": 100.0,
+    "turn_10deg": 100.0
+  }
+}

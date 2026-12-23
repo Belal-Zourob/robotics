@@ -1,0 +1,7 @@
+# Where is each drink?
+PREFIX isfr: <https://isfr.tsiogkas.me/ontology/isfr#>
+PREFIX : <https://isfr.tsiogkas.me/ontology/apartment#>
+SELECT DISTINCT ?drink ?place ?room WHERE {
+ ?drink a isfr:Drink ; isfr:objectAt ?place .
+ ?place isfr:inRoom ?room .
+} ORDER BY ?drink

@@ -1,0 +1,10 @@
+# Who has no recorded preferred drink available?
+PREFIX isfr: <https://isfr.tsiogkas.me/ontology/isfr#>
+PREFIX : <https://isfr.tsiogkas.me/ontology/apartment#>
+SELECT DISTINCT ?person WHERE {
+ ?person a isfr:Person .
+ FILTER NOT EXISTS {
+  ?person isfr:prefers ?wanted .
+  ?drink a isfr:Drink, ?wanted ; isfr:objectAt/isfr:inRoom ?room .
+ }
+} ORDER BY ?person

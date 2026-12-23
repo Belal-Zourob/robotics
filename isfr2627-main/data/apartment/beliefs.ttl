@@ -1,0 +1,210 @@
+@prefix : <https://isfr.tsiogkas.me/apartment#> .
+@prefix belief: <https://isfr.tsiogkas.me/belief#> .
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+belief:bath_sink_place-sink-1 a isfr:BathroomSink ;
+    isfr:objectAt :bath_sink_place ;
+    isfr:pose [ isfr:x 8.44e-01 ;
+            isfr:y -0e+00 ] .
+
+belief:bathroom_door-sink-1 a isfr:Sink ;
+    isfr:objectAt :bathroom_door ;
+    isfr:pose [ isfr:x 2.39e+00 ;
+            isfr:y -5.04e-01 ] .
+
+belief:bed_2_place-bed-1 a isfr:Bed ;
+    isfr:objectAt :bed_2_place ;
+    isfr:pose [ isfr:x 1.481e+00 ;
+            isfr:y 4.3e-02 ] .
+
+belief:bed_2_place-dining-table-1 a isfr:Table ;
+    isfr:objectAt :bed_2_place ;
+    isfr:pose [ isfr:x 2.365e+00 ;
+            isfr:y -1.041e+00 ] .
+
+belief:bed_place-bed-1 a isfr:Bed ;
+    isfr:objectAt :bed_place ;
+    isfr:pose [ isfr:x 1.494e+00 ;
+            isfr:y 6.3e-02 ] .
+
+belief:bed_place-dining-table-1 a isfr:Table ;
+    isfr:objectAt :bed_place ;
+    isfr:pose [ isfr:x 2.376e+00 ;
+            isfr:y -1.108e+00 ] .
+
+belief:bed_place-dining-table-2 a isfr:Table ;
+    isfr:objectAt :bed_place ;
+    isfr:pose [ isfr:x 2.38e+00 ;
+            isfr:y 1.18e+00 ] .
+
+belief:coffee_table_place-bottle-1 a isfr:Bottle ;
+    isfr:objectAt :coffee_table_place ;
+    isfr:pose [ isfr:x 6.41e-01 ;
+            isfr:y -6.1e-02 ] .
+
+belief:coffee_table_place-bottle-2 a isfr:Bottle ;
+    isfr:objectAt :coffee_table_place ;
+    isfr:pose [ isfr:x 9.11e-01 ;
+            isfr:y -3.94e-01 ] .
+
+belief:coffee_table_place-dining-table-1 a isfr:Table ;
+    isfr:objectAt :coffee_table_place ;
+    isfr:pose [ isfr:x 1.132e+00 ;
+            isfr:y -0e+00 ] .
+
+belief:coffee_table_south-bottle-1 a isfr:Bottle ;
+    isfr:objectAt :coffee_table_south ;
+    isfr:pose [ isfr:x 9.11e-01 ;
+            isfr:y 3.63e-01 ] .
+
+belief:coffee_table_south-couch-1 a isfr:Sofa ;
+    isfr:objectAt :coffee_table_south ;
+    isfr:pose [ isfr:x 2.875e+00 ;
+            isfr:y -7.04e-01 ] .
+
+belief:coffee_table_south-dining-table-1 a isfr:Table ;
+    isfr:objectAt :coffee_table_south ;
+    isfr:pose [ isfr:x 1.034e+00 ;
+            isfr:y 1e-03 ] .
+
+belief:dining_table_place-bottle-1 a isfr:Bottle ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 7.5e-01 ;
+            isfr:y -3.2e-01 ] .
+
+belief:dining_table_place-chair-1 a isfr:Chair ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 7.02e-01 ;
+            isfr:y 3.1e-02 ] .
+
+belief:dining_table_place-chair-2 a isfr:Chair ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 1.414e+00 ;
+            isfr:y 6.5e-02 ] .
+
+belief:dining_table_place-chair-3 a isfr:Chair ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 1.437e+00 ;
+            isfr:y -6.45e-01 ] .
+
+belief:dining_table_place-chair-4 a isfr:Chair ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 1.407e+00 ;
+            isfr:y 7.52e-01 ] .
+
+belief:dining_table_place-dining-table-1 a isfr:Table ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 1.068e+00 ;
+            isfr:y -5e-03 ] .
+
+belief:dining_table_place-wine-glass-1 a isfr:WineGlass ;
+    isfr:objectAt :dining_table_place ;
+    isfr:pose [ isfr:x 8.8e-01 ;
+            isfr:y -3.8e-02 ] .
+
+belief:kitchen_door-chair-1 a isfr:Chair ;
+    isfr:objectAt :kitchen_door ;
+    isfr:pose [ isfr:x 1.534e+00 ;
+            isfr:y 3.38e-01 ] .
+
+belief:kitchen_door-chair-2 a isfr:Chair ;
+    isfr:objectAt :kitchen_door ;
+    isfr:pose [ isfr:x 2.422e+00 ;
+            isfr:y -5e-01 ] .
+
+belief:kitchen_door-chair-3 a isfr:Chair ;
+    isfr:objectAt :kitchen_door ;
+    isfr:pose [ isfr:x 2.422e+00 ;
+            isfr:y 1.2e+00 ] .
+
+belief:kitchen_door-chair-4 a isfr:Chair ;
+    isfr:objectAt :kitchen_door ;
+    isfr:pose [ isfr:x 3.294e+00 ;
+            isfr:y 3.38e-01 ] .
+
+belief:kitchen_door-chair-5 a isfr:Chair ;
+    isfr:objectAt :kitchen_door ;
+    isfr:pose [ isfr:x 3.44e+00 ;
+            isfr:y 1.4e+00 ] .
+
+belief:kitchen_door-dining-table-1 a isfr:Table ;
+    isfr:objectAt :kitchen_door ;
+    isfr:pose [ isfr:x 2.46e+00 ;
+            isfr:y 3.35e-01 ] .
+
+belief:lounge_opening-couch-1 a isfr:Sofa ;
+    isfr:objectAt :lounge_opening ;
+    isfr:pose [ isfr:x 2.591e+00 ;
+            isfr:y 2.86e-01 ] .
+
+belief:lounge_opening-dining-table-1 a isfr:Table ;
+    isfr:objectAt :lounge_opening ;
+    isfr:pose [ isfr:x 3.886e+00 ;
+            isfr:y 1.42e-01 ] .
+
+belief:round_table_place-bottle-1 a isfr:Bottle ;
+    isfr:objectAt :round_table_place ;
+    isfr:pose [ isfr:x 9.82e-01 ;
+            isfr:y 1.14e-01 ] .
+
+belief:round_table_place-chair-1 a isfr:Chair ;
+    isfr:objectAt :round_table_place ;
+    isfr:pose [ isfr:x 1.892e+00 ;
+            isfr:y 8.26e-01 ] .
+
+belief:round_table_place-chair-2 a isfr:Chair ;
+    isfr:objectAt :round_table_place ;
+    isfr:pose [ isfr:x 2.076e+00 ;
+            isfr:y -3.69e-01 ] .
+
+belief:round_table_place-dining-table-1 a isfr:Table ;
+    isfr:objectAt :round_table_place ;
+    isfr:pose [ isfr:x 1.414e+00 ;
+            isfr:y 1.42e-01 ] .
+
+belief:sink_place-sink-1 a isfr:KitchenSink ;
+    isfr:objectAt :sink_place ;
+    isfr:pose [ isfr:x 8e-01 ;
+            isfr:y -0e+00 ] .
+
+belief:sofa2_place-couch-1 a isfr:Sofa ;
+    isfr:objectAt :sofa2_place ;
+    isfr:pose [ isfr:x 1.326e+00 ;
+            isfr:y -7.1e-02 ] .
+
+belief:sofa2_place-couch-2 a isfr:Sofa ;
+    isfr:objectAt :sofa2_place ;
+    isfr:pose [ isfr:x 3.151e+00 ;
+            isfr:y -1.459e+00 ] .
+
+belief:sofa_place-couch-1 a isfr:Sofa ;
+    isfr:objectAt :sofa_place ;
+    isfr:pose [ isfr:x 9.31e-01 ;
+            isfr:y 1e-03 ] .
+
+belief:wc_door-sink-1 a isfr:Sink ;
+    isfr:objectAt :wc_door ;
+    isfr:pose [ isfr:x 1.95e+00 ;
+            isfr:y -7.5e-01 ] .
+
+belief:wc_door-toilet-1 a isfr:Toilet ;
+    isfr:objectAt :wc_door ;
+    isfr:pose [ isfr:x 2.866e+00 ;
+            isfr:y -4.3e-02 ] .
+
+belief:wc_sink_place-sink-1 a isfr:BathroomSink ;
+    isfr:objectAt :wc_sink_place ;
+    isfr:pose [ isfr:x 9.12e-01 ;
+            isfr:y -2.3e-02 ] .
+
+belief:worktop_place-bottle-1 a isfr:Bottle ;
+    isfr:objectAt :worktop_place ;
+    isfr:pose [ isfr:x 7.23e-01 ;
+            isfr:y 2.01e-01 ] .
+
+belief:worktop_place-oven-1 a isfr:Oven ;
+    isfr:objectAt :worktop_place ;
+    isfr:pose [ isfr:x 1.077e+00 ;
+            isfr:y -2.92e-01 ] .
+

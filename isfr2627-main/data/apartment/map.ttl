@@ -1,0 +1,213 @@
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <https://isfr.tsiogkas.me/apartment#> .
+
+# The reference map of the whole apartment, written by
+# scripts/instructor/reference_map.py. Do not edit by hand.
+
+:bathroom_1 a isfr:Room .
+:corridor a isfr:Corridor .
+:kitchen a isfr:Room .
+:living_room_1 a isfr:Room .
+:living_room_2 a isfr:Room .
+:room_1 a isfr:Room .
+:room_2 a isfr:Room .
+:wc a isfr:Room .
+
+:kitchen_door a isfr:Place ;
+    rdfs:label "kitchen door" ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :living_room_1 :kitchen ) ] .
+
+:lounge_opening a isfr:Place ;
+    rdfs:label "lounge opening" ;
+    isfr:inRoom :living_room_2 ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.08 ;
+                      isfr:joins ( :living_room_2 :living_room_1 ) ] .
+
+:corridor_opening a isfr:Place ;
+    rdfs:label "corridor opening" ;
+    isfr:inRoom :corridor ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 2.37 ;
+                      isfr:joins ( :corridor :living_room_1 ) ] .
+
+:laundry_opening a isfr:Place ;
+    rdfs:label "laundry opening" ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.08 ;
+                      isfr:joins ( :living_room_1 :kitchen ) ] .
+
+:laundry_door a isfr:Place ;
+    rdfs:label "laundry door" ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :kitchen :corridor ) ] .
+
+:kitchen_back_door a isfr:Place ;
+    rdfs:label "kitchen back door" ;
+    isfr:inRoom :corridor ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :corridor :kitchen ) ] .
+
+:wc_door a isfr:Place ;
+    rdfs:label "wc door" ;
+    isfr:inRoom :corridor ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :corridor :wc ) ] .
+
+:room_1_door a isfr:Place ;
+    rdfs:label "room 1 door" ;
+    isfr:inRoom :corridor ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :corridor :room_1 ) ] .
+
+:bathroom_door a isfr:Place ;
+    rdfs:label "bathroom door" ;
+    isfr:inRoom :corridor ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :corridor :bathroom_1 ) ] .
+
+:room_2_door a isfr:Place ;
+    rdfs:label "room 2 door" ;
+    isfr:inRoom :corridor ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.00 ;
+                      isfr:joins ( :corridor :room_2 ) ] .
+
+:sink_place a isfr:Place ;
+    rdfs:label "sink place" ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:KitchenSink ] ;
+    isfr:approach [ isfr:standOff 0.80 ] .
+
+:round_table_place a isfr:Place ;
+    rdfs:label "round table place" ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.42 ] .
+
+:worktop_place a isfr:Place ;
+    rdfs:label "worktop place" ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Oven ] ;
+    isfr:approach [ isfr:standOff 1.12 ] .
+
+:coffee_table_place a isfr:Place ;
+    rdfs:label "coffee table place" ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.13 ] .
+
+:coffee_table_south a isfr:Place ;
+    rdfs:label "coffee table south" ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.03 ] .
+
+:sofa_place a isfr:Place ;
+    rdfs:label "sofa place" ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Sofa ] ;
+    isfr:approach [ isfr:standOff 0.93 ] .
+
+:dining_table_place a isfr:Place ;
+    rdfs:label "dining table place" ;
+    isfr:inRoom :living_room_2 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.07 ] .
+
+:sofa2_place a isfr:Place ;
+    rdfs:label "sofa2 place" ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Sofa ] ;
+    isfr:approach [ isfr:standOff 1.33 ] .
+
+:wc_sink_place a isfr:Place ;
+    rdfs:label "wc sink place" ;
+    isfr:inRoom :wc ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:BathroomSink ] ;
+    isfr:approach [ isfr:standOff 0.91 ] .
+
+:bed_place a isfr:Place ;
+    rdfs:label "bed place" ;
+    isfr:inRoom :room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Bed ] ;
+    isfr:approach [ isfr:standOff 1.50 ] .
+
+:bath_sink_place a isfr:Place ;
+    rdfs:label "bath sink place" ;
+    isfr:inRoom :bathroom_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:BathroomSink ] ;
+    isfr:approach [ isfr:standOff 0.84 ] .
+
+:bed_2_place a isfr:Place ;
+    rdfs:label "bed 2 place" ;
+    isfr:inRoom :room_2 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Bed ] ;
+    isfr:approach [ isfr:standOff 1.48 ] .
+
+:kitchen_door__sink_place a isfr:Edge ; isfr:from :kitchen_door ; isfr:to :sink_place ;
+    isfr:hint [ isfr:x 1.27 ; isfr:y 2.43 ; isfr:yaw -3.14 ] .
+
+:kitchen_door__round_table_place a isfr:Edge ; isfr:from :kitchen_door ; isfr:to :round_table_place ;
+    isfr:hint [ isfr:x 1.53 ; isfr:y 1.41 ; isfr:yaw -0.96 ] .
+
+:sink_place__round_table_place a isfr:Edge ; isfr:from :sink_place ; isfr:to :round_table_place ;
+    isfr:hint [ isfr:x -0.26 ; isfr:y 1.02 ; isfr:yaw 2.18 ] .
+
+:kitchen_door__coffee_table_place a isfr:Edge ; isfr:from :kitchen_door ; isfr:to :coffee_table_place ;
+    isfr:hint [ isfr:x -1.59 ; isfr:y 2.29 ; isfr:yaw -2.06 ] .
+
+:coffee_table_place__coffee_table_south a isfr:Edge ; isfr:from :coffee_table_place ; isfr:to :coffee_table_south ;
+    isfr:hint [ isfr:x 1.84 ; isfr:y 0.75 ; isfr:yaw -2.33 ] .
+
+:coffee_table_place__sofa_place a isfr:Edge ; isfr:from :coffee_table_place ; isfr:to :sofa_place ;
+    isfr:hint [ isfr:x 0.17 ; isfr:y -0.41 ; isfr:yaw -2.65 ] .
+
+:sofa2_place__lounge_opening a isfr:Edge ; isfr:from :sofa2_place ; isfr:to :lounge_opening ;
+    isfr:hint [ isfr:x 1.04 ; isfr:y 2.52 ; isfr:yaw -1.57 ] .
+
+:lounge_opening__dining_table_place a isfr:Edge ; isfr:from :lounge_opening ; isfr:to :dining_table_place ;
+    isfr:hint [ isfr:x -0.52 ; isfr:y 0.10 ; isfr:yaw 1.57 ] .
+
+:sink_place__worktop_place a isfr:Edge ; isfr:from :sink_place ; isfr:to :worktop_place ;
+    isfr:hint [ isfr:x -0.42 ; isfr:y -0.07 ; isfr:yaw -1.84 ] .
+
+:sofa2_place__corridor_opening a isfr:Edge ; isfr:from :sofa2_place ; isfr:to :corridor_opening ;
+    isfr:hint [ isfr:x -3.56 ; isfr:y -1.74 ; isfr:yaw 0.00 ] .
+
+:corridor_opening__coffee_table_south a isfr:Edge ; isfr:from :corridor_opening ; isfr:to :coffee_table_south ;
+    isfr:hint [ isfr:x 3.76 ; isfr:y 0.05 ; isfr:yaw 0.32 ] .
+
+:corridor_opening__laundry_opening a isfr:Edge ; isfr:from :corridor_opening ; isfr:to :laundry_opening ;
+    isfr:hint [ isfr:x 1.49 ; isfr:y -0.76 ; isfr:yaw -1.57 ] .
+
+:laundry_door__kitchen_back_door a isfr:Edge ; isfr:from :laundry_door ; isfr:to :kitchen_back_door ;
+    isfr:hint [ isfr:x 1.53 ; isfr:y 0.00 ; isfr:yaw -3.14 ] .
+
+:wc_door__room_1_door a isfr:Edge ; isfr:from :wc_door ; isfr:to :room_1_door ;
+    isfr:hint [ isfr:x -0.16 ; isfr:y 0.10 ; isfr:yaw 1.57 ] .
+
+:room_1_door__corridor_opening a isfr:Edge ; isfr:from :room_1_door ; isfr:to :corridor_opening ;
+    isfr:hint [ isfr:x -0.20 ; isfr:y 0.60 ; isfr:yaw -3.14 ] .
+
+:corridor_opening__bathroom_door a isfr:Edge ; isfr:from :corridor_opening ; isfr:to :bathroom_door ;
+    isfr:hint [ isfr:x -0.20 ; isfr:y -0.69 ; isfr:yaw 3.14 ] .
+
+:bathroom_door__room_2_door a isfr:Edge ; isfr:from :bathroom_door ; isfr:to :room_2_door ;
+    isfr:hint [ isfr:x -0.00 ; isfr:y 2.79 ; isfr:yaw 0.00 ] .
+
+:room_2_door__kitchen_back_door a isfr:Edge ; isfr:from :room_2_door ; isfr:to :kitchen_back_door ;
+    isfr:hint [ isfr:x -0.10 ; isfr:y 1.24 ; isfr:yaw -3.14 ] .
+
+:wc_door__wc_sink_place a isfr:Edge ; isfr:from :wc_door ; isfr:to :wc_sink_place ;
+    isfr:hint [ isfr:x 1.18 ; isfr:y -0.26 ; isfr:yaw -0.54 ] .
+
+:room_1_door__bed_place a isfr:Edge ; isfr:from :room_1_door ; isfr:to :bed_place ;
+    isfr:hint [ isfr:x 2.60 ; isfr:y -0.94 ; isfr:yaw -1.57 ] .
+
+:bathroom_door__bath_sink_place a isfr:Edge ; isfr:from :bathroom_door ; isfr:to :bath_sink_place ;
+    isfr:hint [ isfr:x 2.39 ; isfr:y 0.34 ; isfr:yaw -1.57 ] .
+
+:room_2_door__bed_2_place a isfr:Edge ; isfr:from :room_2_door ; isfr:to :bed_2_place ;
+    isfr:hint [ isfr:x 2.78 ; isfr:y 0.45 ; isfr:yaw 0.00 ] .

@@ -1,0 +1,119 @@
+{
+  "policy": "exercises\\03-training-policies\\out\\docking-checkpoint-evaluation.zip",
+  "n": 20,
+  "seed": 10000,
+  "counts": {
+    "success": 11,
+    "collision": 5,
+    "timeout": 4,
+    "unstable": 0
+  },
+  "percent": {
+    "success": 55.0,
+    "collision": 25.0,
+    "timeout": 20.0,
+    "unstable": 0.0
+  },
+  "episodes": [
+    {
+      "seed": 10000,
+      "outcome": "success",
+      "ticks": 130
+    },
+    {
+      "seed": 10001,
+      "outcome": "success",
+      "ticks": 78
+    },
+    {
+      "seed": 10002,
+      "outcome": "success",
+      "ticks": 65
+    },
+    {
+      "seed": 10003,
+      "outcome": "success",
+      "ticks": 131
+    },
+    {
+      "seed": 10004,
+      "outcome": "success",
+      "ticks": 103
+    },
+    {
+      "seed": 10005,
+      "outcome": "collision",
+      "ticks": 15
+    },
+    {
+      "seed": 10006,
+      "outcome": "success",
+      "ticks": 167
+    },
+    {
+      "seed": 10007,
+      "outcome": "success",
+      "ticks": 57
+    },
+    {
+      "seed": 10008,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10009,
+      "outcome": "success",
+      "ticks": 68
+    },
+    {
+      "seed": 10010,
+      "outcome": "collision",
+      "ticks": 33
+    },
+    {
+      "seed": 10011,
+      "outcome": "collision",
+      "ticks": 22
+    },
+    {
+      "seed": 10012,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10013,
+      "outcome": "success",
+      "ticks": 121
+    },
+    {
+      "seed": 10014,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10015,
+      "outcome": "success",
+      "ticks": 92
+    },
+    {
+      "seed": 10016,
+      "outcome": "success",
+      "ticks": 101
+    },
+    {
+      "seed": 10017,
+      "outcome": "collision",
+      "ticks": 5
+    },
+    {
+      "seed": 10018,
+      "outcome": "collision",
+      "ticks": 24
+    },
+    {
+      "seed": 10019,
+      "outcome": "timeout",
+      "ticks": 312
+    }
+  ]
+}

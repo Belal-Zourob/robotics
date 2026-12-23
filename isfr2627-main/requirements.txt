@@ -1,0 +1,55 @@
+# Intelligent Systems for Robotics — student environment
+#
+# Install:
+#   python3 -m venv .venv
+#   source .venv/bin/activate
+#   pip install -r requirements.txt
+#
+# NOTE: isfr.robot talks to the simulator over ZeroMQ (see isfr/bus.py and
+# webots/controllers/isfr_bridge) rather than importing Webots' `controller`
+# module directly, so nothing here needs Webots installed. `controller`
+# itself is still not on PyPI and is not a student dependency at all —
+# scripts/webots-env.sh is only needed to build isfr_bridge or run Webots
+# itself, never to run student Python.
+
+# --- core ---
+numpy>=1.26
+scipy>=1.11
+opencv-python>=4.9
+pyzmq>=26.0
+
+# --- classical planning (weeks 6-8) ---
+# Not unified-planning[engines]: that extra pulls in up-lpg, which ships no
+# macOS wheels at all (Linux/Windows x86_64 only) and none for Python >= 3.13,
+# so the whole extra fails to resolve. Depend on the specific engine bridges
+# the course uses instead — both are py3-none wheels and install everywhere.
+unified-planning>=1.1
+up-pyperplan>=1.1
+up-fast-downward>=0.5
+# compare.py reads pyperplan's "Nodes expanded" log line; pinned to the minor version it was checked on.
+pyperplan>=2.1,<2.2
+
+# --- knowledge graphs and ontologies (weeks 4-5) ---
+# owlrl is a pure-Python OWL 2 RL reasoner over rdflib graphs. owlready2 was
+# dropped: its HermiT and Pellet reasoners need a Java runtime (D3).
+rdflib>=7.0
+owlrl>=7.0
+
+# --- perception (tooling, used not taught — see CLAUDE.md) ---
+ultralytics>=8.2
+
+# --- learning basic skills with RL (weeks 2-3) ---
+gymnasium>=0.29
+stable-baselines3>=2.3
+# Plots and animates episodes in exercises/02-skill-model/view.py.
+matplotlib>=3.8
+# MuJoCo trains the week 3 policies and is the kinematics library behind
+# isfr.envs.ik. The TIAGo model is vendored under isfr/envs/models/.
+mujoco>=3.14
+
+# --- execution and monitoring (weeks 6-8) ---
+py_trees>=2.2
+
+# --- development ---
+pytest>=8.0
+ruff>=0.5

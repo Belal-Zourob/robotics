@@ -1,0 +1,8 @@
+# Specialist room types inferred from grounded objects.
+PREFIX isfr: <https://isfr.tsiogkas.me/ontology/isfr#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?room ?type WHERE {
+ ?room a isfr:Room, ?type .
+ ?type rdfs:subClassOf+ isfr:Room .
+ FILTER (isIRI(?type) && ?type != isfr:Room)
+} ORDER BY ?room ?type

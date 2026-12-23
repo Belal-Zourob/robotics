@@ -1,0 +1,1018 @@
+{
+ "source": "isfr_apartment.wbt, Webots R2025a, by scripts/instructor/floorplan.py",
+ "frame": "world frame, metres and radians; a size is a footprint along the item's own x and y",
+ "regions": [
+  {
+   "name": "wc",
+   "x": -8.435,
+   "y": -7.515,
+   "yaw": 0.0,
+   "size": [
+    2.93,
+    1.83
+   ]
+  },
+  {
+   "name": "living_room_1",
+   "x": -6.87,
+   "y": -3.3,
+   "yaw": 0.0,
+   "size": [
+    6.3,
+    6.26
+   ]
+  },
+  {
+   "name": "living_room_2",
+   "x": -11.2,
+   "y": -1.66,
+   "yaw": 1.571,
+   "size": [
+    3.2,
+    2.4
+   ]
+  },
+  {
+   "name": "garden",
+   "x": -11.25,
+   "y": -8.37,
+   "yaw": 1.571,
+   "size": [
+    9.8,
+    2.6
+   ]
+  },
+  {
+   "name": "kitchen",
+   "x": -1.94,
+   "y": -3.3,
+   "yaw": 1.571,
+   "size": [
+    6.3,
+    3.6
+   ]
+  },
+  {
+   "name": "corridor",
+   "x": -4.81,
+   "y": -7.514,
+   "yaw": 1.571,
+   "size": [
+    2.135,
+    9.933
+   ]
+  },
+  {
+   "name": "bathroom_1",
+   "x": -4.48,
+   "y": -10.891,
+   "yaw": 0.0,
+   "size": [
+    2.0,
+    4.6185
+   ]
+  },
+  {
+   "name": "room_1",
+   "x": -7.7,
+   "y": -10.891,
+   "yaw": 1.571,
+   "size": [
+    4.6185,
+    4.3
+   ]
+  },
+  {
+   "name": "room_2",
+   "x": -1.66,
+   "y": -10.891,
+   "yaw": 1.571,
+   "size": [
+    4.6185,
+    3.6
+   ]
+  }
+ ],
+ "walls": [
+  {
+   "name": "wall 1",
+   "x": 0.0,
+   "y": -0.65,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    1.0
+   ]
+  },
+  {
+   "name": "wall 2",
+   "x": 0.0,
+   "y": -4.57,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    4.85
+   ]
+  },
+  {
+   "name": "wall 2(1)",
+   "x": 0.0,
+   "y": -12.32,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    1.9
+   ]
+  },
+  {
+   "name": "wall 2(2)",
+   "x": 0.0,
+   "y": -9.18,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    2.4
+   ]
+  },
+  {
+   "name": "wall 3(3)",
+   "x": -9.9,
+   "y": -3.48,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "wall 3(1)",
+   "x": -9.9,
+   "y": -10.41,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    5.2
+   ]
+  },
+  {
+   "name": "wall 3(4)",
+   "x": -9.9,
+   "y": -6.47,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    1.28
+   ]
+  },
+  {
+   "name": "wall 5",
+   "x": -3.8,
+   "y": 0.0,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    7.9
+   ]
+  },
+  {
+   "name": "wall 6",
+   "x": -10.65,
+   "y": 0.0,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    3.8
+   ]
+  },
+  {
+   "name": "wall 3(2)",
+   "x": -12.4,
+   "y": -1.88,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    3.5
+   ]
+  },
+  {
+   "name": "wall 7",
+   "x": -6.97,
+   "y": -8.14,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "name": "wall 7(2)",
+   "x": -8.42,
+   "y": -6.6,
+   "yaw": -1.571,
+   "size": [
+    0.3,
+    3.2
+   ]
+  },
+  {
+   "name": "wall 7(6)",
+   "x": -3.37,
+   "y": -10.68,
+   "yaw": -3.142,
+   "size": [
+    0.3,
+    4.6
+   ]
+  },
+  {
+   "name": "wall 7(9)",
+   "x": -5.59,
+   "y": -10.73,
+   "yaw": -3.142,
+   "size": [
+    0.3,
+    4.9
+   ]
+  },
+  {
+   "name": "wall 7(7)",
+   "x": -9.25,
+   "y": -13.12,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    1.6
+   ]
+  },
+  {
+   "name": "wall 7(12)",
+   "x": -6.1,
+   "y": -13.12,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    2.7
+   ]
+  },
+  {
+   "name": "wall 7(13)",
+   "x": -2.1,
+   "y": -13.12,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    3.9
+   ]
+  },
+  {
+   "name": "wall 7(3)",
+   "x": -8.42,
+   "y": -8.43,
+   "yaw": -1.571,
+   "size": [
+    0.3,
+    3.2
+   ]
+  },
+  {
+   "name": "wall 7(1)",
+   "x": -2.93,
+   "y": -6.6,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    3.045
+   ]
+  },
+  {
+   "name": "wall 7(14)",
+   "x": -0.29,
+   "y": -6.6,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    0.3
+   ]
+  },
+  {
+   "name": "wall 7(8)",
+   "x": -1.94,
+   "y": -5.02,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    3.6
+   ]
+  },
+  {
+   "name": "wall 7(10)",
+   "x": -3.838,
+   "y": -5.27,
+   "yaw": 0.0,
+   "size": [
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "name": "wall 7(4)",
+   "x": -0.8,
+   "y": -8.43,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    1.7
+   ]
+  },
+  {
+   "name": "wall 7(5)",
+   "x": -3.55,
+   "y": -8.43,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    1.8
+   ]
+  },
+  {
+   "name": "wall 7(11)",
+   "x": -6.78,
+   "y": -8.43,
+   "yaw": 1.571,
+   "size": [
+    0.3,
+    0.08
+   ]
+  },
+  {
+   "name": "wall 9",
+   "x": -3.89,
+   "y": -1.8,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    3.3
+   ]
+  },
+  {
+   "name": "wall 9(1)",
+   "x": -3.89,
+   "y": -4.81,
+   "yaw": 0.0,
+   "size": [
+    0.3,
+    0.72
+   ]
+  }
+ ],
+ "doorways": [
+  {
+   "name": "door",
+   "x": -6.24,
+   "y": -8.43,
+   "yaw": -1.571,
+   "width": 1.0,
+   "joins": [
+    "corridor",
+    "room_1"
+   ]
+  },
+  {
+   "name": "door(1)",
+   "x": 0.0,
+   "y": -7.49,
+   "yaw": 0.0,
+   "width": 1.0,
+   "joins": [
+    "corridor",
+    "outside"
+   ]
+  },
+  {
+   "name": "door(2)",
+   "x": -2.15,
+   "y": -8.43,
+   "yaw": -1.571,
+   "width": 1.0,
+   "joins": [
+    "corridor",
+    "room_2"
+   ]
+  },
+  {
+   "name": "door(3)",
+   "x": -6.97,
+   "y": -7.24,
+   "yaw": 3.142,
+   "width": 1.0,
+   "joins": [
+    "corridor",
+    "wc"
+   ]
+  },
+  {
+   "name": "door(4)",
+   "x": -0.91,
+   "y": -6.6,
+   "yaw": 1.571,
+   "width": 1.0,
+   "joins": [
+    "corridor",
+    "kitchen"
+   ]
+  },
+  {
+   "name": "door(5)",
+   "x": -4.94,
+   "y": -8.43,
+   "yaw": -1.571,
+   "width": 1.0,
+   "joins": [
+    "corridor",
+    "bathroom_1"
+   ]
+  },
+  {
+   "name": "door(6)",
+   "x": -3.89,
+   "y": -3.95,
+   "yaw": 0.0,
+   "width": 1.0,
+   "joins": [
+    "living_room_1",
+    "kitchen"
+   ]
+  },
+  {
+   "name": "opening(1)",
+   "x": -5.635,
+   "y": -6.6,
+   "yaw": 1.571,
+   "width": 2.37,
+   "joins": [
+    "corridor",
+    "living_room_1"
+   ]
+  },
+  {
+   "name": "opening(2)",
+   "x": -9.9,
+   "y": -1.74,
+   "yaw": 0.0,
+   "width": 3.18,
+   "joins": [
+    "living_room_2",
+    "living_room_1"
+   ]
+  },
+  {
+   "name": "opening(3)",
+   "x": -3.89,
+   "y": -5.91,
+   "yaw": 0.0,
+   "width": 1.08,
+   "joins": [
+    "living_room_1",
+    "kitchen"
+   ]
+  }
+ ],
+ "objects": [
+  {
+   "name": "sink(2)",
+   "class": "BathroomSink",
+   "room": "bathroom_1",
+   "on": "",
+   "x": -5.444,
+   "y": -9.99
+  },
+  {
+   "name": "bathtube",
+   "class": "Bathtub",
+   "room": "bathroom_1",
+   "on": "",
+   "x": -4.96,
+   "y": -11.995
+  },
+  {
+   "name": "toilet(1)",
+   "class": "Toilet",
+   "room": "bathroom_1",
+   "on": "",
+   "x": -3.973,
+   "y": -12.526
+  },
+  {
+   "name": "sofa 2(1)",
+   "class": "Sofa",
+   "room": "garden",
+   "on": "",
+   "x": -11.112,
+   "y": -8.105
+  },
+  {
+   "name": "table",
+   "class": "Table",
+   "room": "garden",
+   "on": "",
+   "x": -11.087,
+   "y": -6.842
+  },
+  {
+   "name": "beer bottle(3)",
+   "class": "Bottle",
+   "room": "kitchen",
+   "on": "worktop",
+   "x": -2.2,
+   "y": -0.7
+  },
+  {
+   "name": "water bottle",
+   "class": "Bottle",
+   "room": "kitchen",
+   "on": "round table",
+   "x": -1.702,
+   "y": -3.278
+  },
+  {
+   "name": "wooden chair(1)",
+   "class": "Chair",
+   "room": "kitchen",
+   "on": "",
+   "x": -0.596,
+   "y": -3.612
+  },
+  {
+   "name": "wooden chair(3)",
+   "class": "Chair",
+   "room": "kitchen",
+   "on": "",
+   "x": -1.468,
+   "y": -2.75
+  },
+  {
+   "name": "wooden chair(4)",
+   "class": "Chair",
+   "room": "kitchen",
+   "on": "",
+   "x": -0.45,
+   "y": -2.55
+  },
+  {
+   "name": "wooden chair(5)",
+   "class": "Chair",
+   "room": "kitchen",
+   "on": "",
+   "x": -1.468,
+   "y": -4.45
+  },
+  {
+   "name": "wooden chair(6)",
+   "class": "Chair",
+   "room": "kitchen",
+   "on": "",
+   "x": -2.356,
+   "y": -3.612
+  },
+  {
+   "name": "fridge(1)",
+   "class": "Fridge",
+   "room": "kitchen",
+   "on": "",
+   "x": -0.52,
+   "y": -0.5
+  },
+  {
+   "name": "glass",
+   "class": "Glass",
+   "room": "kitchen",
+   "on": "round table",
+   "x": -1.513,
+   "y": -2.905
+  },
+  {
+   "name": "glass(8)",
+   "class": "Glass",
+   "room": "kitchen",
+   "on": "round table",
+   "x": -2.137,
+   "y": -3.699
+  },
+  {
+   "name": "sink(1)",
+   "class": "KitchenSink",
+   "room": "kitchen",
+   "on": "",
+   "x": -3.42,
+   "y": -1.52
+  },
+  {
+   "name": "oven(1)",
+   "class": "Oven",
+   "room": "kitchen",
+   "on": "",
+   "x": -3.33,
+   "y": -2.41
+  },
+  {
+   "name": "oven(2)",
+   "class": "Oven",
+   "room": "kitchen",
+   "on": "",
+   "x": -1.63,
+   "y": -0.49
+  },
+  {
+   "name": "round table",
+   "class": "Table",
+   "room": "kitchen",
+   "on": "",
+   "x": -1.43,
+   "y": -3.615
+  },
+  {
+   "name": "washing machine",
+   "class": "WashingMachine",
+   "room": "kitchen",
+   "on": "",
+   "x": -2.007,
+   "y": -5.631
+  },
+  {
+   "name": "worktop",
+   "class": "Worktop",
+   "room": "kitchen",
+   "on": "",
+   "x": -2.525,
+   "y": -0.51
+  },
+  {
+   "name": "worktop(1)",
+   "class": "Worktop",
+   "room": "kitchen",
+   "on": "",
+   "x": -3.4,
+   "y": -1.955
+  },
+  {
+   "name": "worktop(2)",
+   "class": "Worktop",
+   "room": "kitchen",
+   "on": "",
+   "x": -3.621,
+   "y": -1.52
+  },
+  {
+   "name": "worktop(3)",
+   "class": "Worktop",
+   "room": "kitchen",
+   "on": "",
+   "x": -3.093,
+   "y": -1.52
+  },
+  {
+   "name": "worktop(4)",
+   "class": "Worktop",
+   "room": "kitchen",
+   "on": "",
+   "x": -3.396,
+   "y": -1.08
+  },
+  {
+   "name": "armchair(4)",
+   "class": "Armchair",
+   "room": "living_room_1",
+   "on": "",
+   "x": -6.496,
+   "y": -4.354
+  },
+  {
+   "name": "beer bottle",
+   "class": "Bottle",
+   "room": "living_room_1",
+   "on": "table(5)",
+   "x": -6.257,
+   "y": -2.277
+  },
+  {
+   "name": "beer bottle(1)",
+   "class": "Bottle",
+   "room": "living_room_1",
+   "on": "table(5)",
+   "x": -5.836,
+   "y": -2.197
+  },
+  {
+   "name": "beer bottle(2)",
+   "class": "Bottle",
+   "room": "living_room_1",
+   "on": "table(5)",
+   "x": -6.32,
+   "y": -2.888
+  },
+  {
+   "name": "can",
+   "class": "Can",
+   "room": "living_room_1",
+   "on": "table(5)",
+   "x": -6.287,
+   "y": -2.555
+  },
+  {
+   "name": "chair 1(3)",
+   "class": "Chair",
+   "room": "living_room_1",
+   "on": "",
+   "x": -9.775,
+   "y": -1.263
+  },
+  {
+   "name": "chair 1(7)",
+   "class": "Chair",
+   "room": "living_room_1",
+   "on": "",
+   "x": -9.751,
+   "y": -1.998
+  },
+  {
+   "name": "chair 4(1)",
+   "class": "Chair",
+   "room": "living_room_1",
+   "on": "",
+   "x": -9.204,
+   "y": -1.595
+  },
+  {
+   "name": "pedestrian",
+   "class": "Person",
+   "room": "living_room_1",
+   "on": "",
+   "x": -7.4,
+   "y": -0.6
+  },
+  {
+   "name": "sofa",
+   "class": "Sofa",
+   "room": "living_room_1",
+   "on": "",
+   "x": -5.921,
+   "y": -0.689
+  },
+  {
+   "name": "sofa 2",
+   "class": "Sofa",
+   "room": "living_room_1",
+   "on": "",
+   "x": -7.309,
+   "y": -2.514
+  },
+  {
+   "name": "table(5)",
+   "class": "Table",
+   "room": "living_room_1",
+   "on": "",
+   "x": -6.014,
+   "y": -2.658
+  },
+  {
+   "name": "television",
+   "class": "Television",
+   "room": "living_room_1",
+   "on": "",
+   "x": -4.043,
+   "y": -2.455
+  },
+  {
+   "name": "beer bottle(4)",
+   "class": "Bottle",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -10.1,
+   "y": -1.95
+  },
+  {
+   "name": "carafe",
+   "class": "Carafe",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -11.138,
+   "y": -1.594
+  },
+  {
+   "name": "carafe(1)",
+   "class": "Carafe",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -9.781,
+   "y": -1.642
+  },
+  {
+   "name": "chair 1(1)",
+   "class": "Chair",
+   "room": "living_room_2",
+   "on": "",
+   "x": -11.745,
+   "y": -1.637
+  },
+  {
+   "name": "chair 1(2)",
+   "class": "Chair",
+   "room": "living_room_2",
+   "on": "",
+   "x": -11.172,
+   "y": -1.293
+  },
+  {
+   "name": "chair 1(4)",
+   "class": "Chair",
+   "room": "living_room_2",
+   "on": "",
+   "x": -10.485,
+   "y": -1.286
+  },
+  {
+   "name": "chair 1(5)",
+   "class": "Chair",
+   "room": "living_room_2",
+   "on": "",
+   "x": -11.161,
+   "y": -1.998
+  },
+  {
+   "name": "chair 1(6)",
+   "class": "Chair",
+   "room": "living_room_2",
+   "on": "",
+   "x": -10.451,
+   "y": -1.998
+  },
+  {
+   "name": "table(1)",
+   "class": "Table",
+   "room": "living_room_2",
+   "on": "",
+   "x": -10.415,
+   "y": -1.632
+  },
+  {
+   "name": "wine glass(1)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -10.382,
+   "y": -1.82
+  },
+  {
+   "name": "wine glass(2)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -11.062,
+   "y": -1.82
+  },
+  {
+   "name": "wine glass(3)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -11.405,
+   "y": -1.756
+  },
+  {
+   "name": "wine glass(4)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -10.632,
+   "y": -1.42
+  },
+  {
+   "name": "wine glass(5)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -9.882,
+   "y": -1.42
+  },
+  {
+   "name": "wine glass(6)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -11.302,
+   "y": -1.42
+  },
+  {
+   "name": "wine glass(7)",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -9.494,
+   "y": -1.55
+  },
+  {
+   "name": "wineglass",
+   "class": "WineGlass",
+   "room": "living_room_2",
+   "on": "table(1)",
+   "x": -9.682,
+   "y": -1.82
+  },
+  {
+   "name": "armchair(3)",
+   "class": "Armchair",
+   "room": "room_1",
+   "on": "",
+   "x": -9.028,
+   "y": -12.186
+  },
+  {
+   "name": "bed",
+   "class": "Bed",
+   "room": "room_1",
+   "on": "",
+   "x": -8.674,
+   "y": -10.263
+  },
+  {
+   "name": "wooden chair(2)",
+   "class": "Chair",
+   "room": "room_1",
+   "on": "",
+   "x": -6.88,
+   "y": -12.06
+  },
+  {
+   "name": "desk(2)",
+   "class": "Desk",
+   "room": "room_1",
+   "on": "",
+   "x": -6.905,
+   "y": -12.493
+  },
+  {
+   "name": "pedestrian(1)",
+   "class": "Person",
+   "room": "room_1",
+   "on": "",
+   "x": -6.6,
+   "y": -10.6
+  },
+  {
+   "name": "table(2)",
+   "class": "Table",
+   "room": "room_1",
+   "on": "",
+   "x": -9.556,
+   "y": -9.092
+  },
+  {
+   "name": "table(3)",
+   "class": "Table",
+   "room": "room_1",
+   "on": "",
+   "x": -9.56,
+   "y": -11.38
+  },
+  {
+   "name": "armchair(1)",
+   "class": "Armchair",
+   "room": "room_2",
+   "on": "",
+   "x": -2.571,
+   "y": -9.808
+  },
+  {
+   "name": "bed(1)",
+   "class": "Bed",
+   "room": "room_2",
+   "on": "",
+   "x": -1.657,
+   "y": -11.861
+  },
+  {
+   "name": "table(4)",
+   "class": "Table",
+   "room": "room_2",
+   "on": "",
+   "x": -2.741,
+   "y": -12.745
+  },
+  {
+   "name": "bathroom sink",
+   "class": "BathroomSink",
+   "room": "wc",
+   "on": "",
+   "x": -8.35,
+   "y": -6.75
+  },
+  {
+   "name": "toilet",
+   "class": "Toilet",
+   "room": "wc",
+   "on": "",
+   "x": -9.266,
+   "y": -7.457
+  }
+ ]
+}

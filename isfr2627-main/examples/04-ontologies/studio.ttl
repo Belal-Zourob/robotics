@@ -1,0 +1,23 @@
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix :     <https://isfr.tsiogkas.me/ontology/studio#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# isfr:prefers has no range, so a fruit class as its value infers nothing about the class.
+
+:Fruit a owl:Class ; rdfs:subClassOf isfr:PhysicalObject .
+:Citrus a owl:Class ; rdfs:subClassOf :Fruit .
+:Orange a owl:Class ; rdfs:subClassOf :Citrus .
+:Apple a owl:Class ; rdfs:subClassOf :Fruit .
+
+:kitchen_corner a isfr:Room ; rdfs:label "studio kitchen" .
+:sleeping_corner a isfr:Room ; rdfs:label "sleeping corner" .
+:counter isfr:inRoom :kitchen_corner .
+:bedside isfr:inRoom :sleeping_corner .
+
+:sink a isfr:KitchenSink ; isfr:objectAt :counter .
+:bed a isfr:Bed ; isfr:objectAt :bedside .
+:orange_1 a :Orange ; rdfs:label "an orange" ; isfr:objectAt :counter .
+:apple_1 a :Apple ; rdfs:label "an apple" ; isfr:objectAt :bedside .
+
+:sam a isfr:Person ; rdfs:label "Sam" ; isfr:prefers :Citrus .

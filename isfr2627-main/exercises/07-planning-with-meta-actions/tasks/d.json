@@ -1,0 +1,15 @@
+{
+  "start": "https://isfr.tsiogkas.me/apartment#sofa2_place",
+  "deliveries": [
+    {
+      "person": "ann",
+      "person_place": "https://isfr.tsiogkas.me/apartment#sofa_place",
+      "drink": "https://isfr.tsiogkas.me/belief#worktop_place-bottle-1"
+    },
+    {
+      "person": "bob",
+      "person_place": "https://isfr.tsiogkas.me/apartment#bed_place",
+      "drink": "https://isfr.tsiogkas.me/belief#dining_table_place-bottle-1"
+    }
+  ]
+}

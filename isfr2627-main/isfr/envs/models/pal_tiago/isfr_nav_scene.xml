@@ -1,0 +1,17 @@
+<mujoco model="isfr navigation scene">
+  <include file="isfr_scene.xml"/>
+  <actuator>
+    <velocity name="wheel_left" joint="wheel_left_joint" kv="20" ctrlrange="-10.1523 10.1523" forcerange="-10 10"/>
+    <velocity name="wheel_right" joint="wheel_right_joint" kv="20" ctrlrange="-10.1523 10.1523" forcerange="-10 10"/>
+    <position name="hold_torso" joint="torso_lift_joint" kp="20000"/>
+    <position name="hold_head_1" joint="head_1_joint" kp="50"/>
+    <position name="hold_head_2" joint="head_2_joint" kp="50"/>
+    <position name="hold_arm_1" joint="arm_1_joint" kp="500"/>
+    <position name="hold_arm_2" joint="arm_2_joint" kp="500"/>
+    <position name="hold_arm_3" joint="arm_3_joint" kp="500"/>
+    <position name="hold_arm_4" joint="arm_4_joint" kp="500"/>
+    <position name="hold_arm_5" joint="arm_5_joint" kp="50"/>
+    <position name="hold_arm_6" joint="arm_6_joint" kp="50"/>
+    <position name="hold_arm_7" joint="arm_7_joint" kp="50"/>
+  </actuator>
+</mujoco>

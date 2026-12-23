@@ -1,0 +1,92 @@
+#VRML_SIM R2025a utf8
+
+# P1.3d's Webots check (docs/specs/2026-10-04-p1.3d-go-to-obstacles.md, R4).
+# Two rooms joined by a 0.9 m doorway; the robot starts in the first and go-to
+# drives it to five goals in the second. isfr_obstacles_blocked.wbt is this
+# world with the doorway plugged. Clutter has physics: a box that moved was
+# hit.
+#
+# PROTOs are referenced by full https:// URL pinned to R2025a; see
+# isfr_devices.wbt and CLAUDE.md for why the webots:// scheme is not used.
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago/protos/Tiago.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago_extensions/protos/TiagoRobotiqGripper.proto"
+
+WorldInfo {
+  info [
+    "ISFR P1.3d world: two rooms and a doorway, for go-to among obstacles."
+  ]
+  title "isfr obstacles"
+  basicTimeStep 32
+}
+Viewpoint {
+  orientation 0 1 0 1.5708
+  position 1.5 0 7
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+  size 10 10
+}
+SolidBox {
+  translation 1.5 1.55 0.5
+  name "wall north"
+  size 6.2 0.1 1
+}
+SolidBox {
+  translation 1.5 -1.55 0.5
+  name "wall south"
+  size 6.2 0.1 1
+}
+SolidBox {
+  translation -1.55 0 0.5
+  name "wall west"
+  size 0.1 3 1
+}
+SolidBox {
+  translation 4.55 0 0.5
+  name "wall east"
+  size 0.1 3 1
+}
+SolidBox {
+  translation 1.5 0.975 0.5
+  name "divider north"
+  size 0.1 1.05 1
+}
+SolidBox {
+  translation 1.5 -0.975 0.5
+  name "divider south"
+  size 0.1 1.05 1
+}
+SolidBox {
+  translation 0.8 0.35 0.15
+  name "clutter A"
+  size 0.3 0.3 0.3
+  physics Physics {
+    density -1
+    mass 5
+  }
+}
+SolidBox {
+  translation 2.6 -0.35 0.15
+  name "clutter B"
+  size 0.3 0.3 0.3
+  physics Physics {
+    density -1
+    mass 5
+  }
+}
+Tiago {
+  translation 0 0 0.095
+  rotation 0 0 1 0
+  name "TIAGo"
+  controller "isfr_bridge"
+  endEffectorSlot TiagoRobotiqGripper {
+  }
+}

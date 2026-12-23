@@ -1,0 +1,14 @@
+# Most specific observed container class; contents are not inferred from appearance.
+PREFIX isfr: <https://isfr.tsiogkas.me/ontology/isfr#>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+SELECT DISTINCT ?thing ?class ?place ?room WHERE {
+ ?thing a isfr:Container, ?class ; isfr:objectAt ?place .
+ ?class rdfs:subClassOf+ isfr:Container .
+ FILTER (?class != isfr:Container)
+ FILTER NOT EXISTS {
+  ?thing a ?specific .
+  ?specific rdfs:subClassOf+ ?class .
+  FILTER (?specific != ?class)
+ }
+ ?place isfr:inRoom ?room .
+} ORDER BY ?room ?place ?thing ?class

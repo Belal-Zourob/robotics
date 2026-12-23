@@ -1,0 +1,1019 @@
+{
+  "policy": "docking-policy.zip",
+  "n": 200,
+  "seed": 10000,
+  "counts": {
+    "success": 121,
+    "collision": 36,
+    "timeout": 43,
+    "unstable": 0
+  },
+  "percent": {
+    "success": 60.5,
+    "collision": 18.0,
+    "timeout": 21.5,
+    "unstable": 0.0
+  },
+  "episodes": [
+    {
+      "seed": 10000,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10001,
+      "outcome": "success",
+      "ticks": 94
+    },
+    {
+      "seed": 10002,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10003,
+      "outcome": "success",
+      "ticks": 135
+    },
+    {
+      "seed": 10004,
+      "outcome": "success",
+      "ticks": 46
+    },
+    {
+      "seed": 10005,
+      "outcome": "collision",
+      "ticks": 15
+    },
+    {
+      "seed": 10006,
+      "outcome": "success",
+      "ticks": 160
+    },
+    {
+      "seed": 10007,
+      "outcome": "success",
+      "ticks": 69
+    },
+    {
+      "seed": 10008,
+      "outcome": "success",
+      "ticks": 41
+    },
+    {
+      "seed": 10009,
+      "outcome": "success",
+      "ticks": 45
+    },
+    {
+      "seed": 10010,
+      "outcome": "collision",
+      "ticks": 33
+    },
+    {
+      "seed": 10011,
+      "outcome": "collision",
+      "ticks": 20
+    },
+    {
+      "seed": 10012,
+      "outcome": "success",
+      "ticks": 68
+    },
+    {
+      "seed": 10013,
+      "outcome": "success",
+      "ticks": 102
+    },
+    {
+      "seed": 10014,
+      "outcome": "success",
+      "ticks": 45
+    },
+    {
+      "seed": 10015,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10016,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10017,
+      "outcome": "collision",
+      "ticks": 5
+    },
+    {
+      "seed": 10018,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10019,
+      "outcome": "success",
+      "ticks": 61
+    },
+    {
+      "seed": 10020,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10021,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10022,
+      "outcome": "success",
+      "ticks": 235
+    },
+    {
+      "seed": 10023,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10024,
+      "outcome": "success",
+      "ticks": 130
+    },
+    {
+      "seed": 10025,
+      "outcome": "success",
+      "ticks": 118
+    },
+    {
+      "seed": 10026,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10027,
+      "outcome": "success",
+      "ticks": 56
+    },
+    {
+      "seed": 10028,
+      "outcome": "success",
+      "ticks": 46
+    },
+    {
+      "seed": 10029,
+      "outcome": "collision",
+      "ticks": 8
+    },
+    {
+      "seed": 10030,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10031,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10032,
+      "outcome": "success",
+      "ticks": 52
+    },
+    {
+      "seed": 10033,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10034,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10035,
+      "outcome": "collision",
+      "ticks": 43
+    },
+    {
+      "seed": 10036,
+      "outcome": "success",
+      "ticks": 48
+    },
+    {
+      "seed": 10037,
+      "outcome": "collision",
+      "ticks": 73
+    },
+    {
+      "seed": 10038,
+      "outcome": "success",
+      "ticks": 61
+    },
+    {
+      "seed": 10039,
+      "outcome": "collision",
+      "ticks": 10
+    },
+    {
+      "seed": 10040,
+      "outcome": "success",
+      "ticks": 39
+    },
+    {
+      "seed": 10041,
+      "outcome": "collision",
+      "ticks": 44
+    },
+    {
+      "seed": 10042,
+      "outcome": "collision",
+      "ticks": 5
+    },
+    {
+      "seed": 10043,
+      "outcome": "success",
+      "ticks": 72
+    },
+    {
+      "seed": 10044,
+      "outcome": "collision",
+      "ticks": 45
+    },
+    {
+      "seed": 10045,
+      "outcome": "success",
+      "ticks": 197
+    },
+    {
+      "seed": 10046,
+      "outcome": "success",
+      "ticks": 101
+    },
+    {
+      "seed": 10047,
+      "outcome": "collision",
+      "ticks": 36
+    },
+    {
+      "seed": 10048,
+      "outcome": "collision",
+      "ticks": 16
+    },
+    {
+      "seed": 10049,
+      "outcome": "success",
+      "ticks": 81
+    },
+    {
+      "seed": 10050,
+      "outcome": "success",
+      "ticks": 96
+    },
+    {
+      "seed": 10051,
+      "outcome": "success",
+      "ticks": 76
+    },
+    {
+      "seed": 10052,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10053,
+      "outcome": "success",
+      "ticks": 64
+    },
+    {
+      "seed": 10054,
+      "outcome": "success",
+      "ticks": 63
+    },
+    {
+      "seed": 10055,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10056,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10057,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10058,
+      "outcome": "success",
+      "ticks": 147
+    },
+    {
+      "seed": 10059,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10060,
+      "outcome": "success",
+      "ticks": 68
+    },
+    {
+      "seed": 10061,
+      "outcome": "collision",
+      "ticks": 68
+    },
+    {
+      "seed": 10062,
+      "outcome": "success",
+      "ticks": 130
+    },
+    {
+      "seed": 10063,
+      "outcome": "success",
+      "ticks": 90
+    },
+    {
+      "seed": 10064,
+      "outcome": "success",
+      "ticks": 153
+    },
+    {
+      "seed": 10065,
+      "outcome": "collision",
+      "ticks": 103
+    },
+    {
+      "seed": 10066,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10067,
+      "outcome": "success",
+      "ticks": 56
+    },
+    {
+      "seed": 10068,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10069,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10070,
+      "outcome": "collision",
+      "ticks": 46
+    },
+    {
+      "seed": 10071,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10072,
+      "outcome": "success",
+      "ticks": 68
+    },
+    {
+      "seed": 10073,
+      "outcome": "success",
+      "ticks": 57
+    },
+    {
+      "seed": 10074,
+      "outcome": "success",
+      "ticks": 121
+    },
+    {
+      "seed": 10075,
+      "outcome": "success",
+      "ticks": 27
+    },
+    {
+      "seed": 10076,
+      "outcome": "success",
+      "ticks": 155
+    },
+    {
+      "seed": 10077,
+      "outcome": "success",
+      "ticks": 78
+    },
+    {
+      "seed": 10078,
+      "outcome": "success",
+      "ticks": 53
+    },
+    {
+      "seed": 10079,
+      "outcome": "collision",
+      "ticks": 42
+    },
+    {
+      "seed": 10080,
+      "outcome": "success",
+      "ticks": 72
+    },
+    {
+      "seed": 10081,
+      "outcome": "success",
+      "ticks": 58
+    },
+    {
+      "seed": 10082,
+      "outcome": "success",
+      "ticks": 152
+    },
+    {
+      "seed": 10083,
+      "outcome": "success",
+      "ticks": 76
+    },
+    {
+      "seed": 10084,
+      "outcome": "success",
+      "ticks": 96
+    },
+    {
+      "seed": 10085,
+      "outcome": "success",
+      "ticks": 108
+    },
+    {
+      "seed": 10086,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10087,
+      "outcome": "success",
+      "ticks": 72
+    },
+    {
+      "seed": 10088,
+      "outcome": "success",
+      "ticks": 165
+    },
+    {
+      "seed": 10089,
+      "outcome": "success",
+      "ticks": 75
+    },
+    {
+      "seed": 10090,
+      "outcome": "success",
+      "ticks": 106
+    },
+    {
+      "seed": 10091,
+      "outcome": "success",
+      "ticks": 127
+    },
+    {
+      "seed": 10092,
+      "outcome": "success",
+      "ticks": 52
+    },
+    {
+      "seed": 10093,
+      "outcome": "success",
+      "ticks": 121
+    },
+    {
+      "seed": 10094,
+      "outcome": "success",
+      "ticks": 220
+    },
+    {
+      "seed": 10095,
+      "outcome": "success",
+      "ticks": 96
+    },
+    {
+      "seed": 10096,
+      "outcome": "success",
+      "ticks": 157
+    },
+    {
+      "seed": 10097,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10098,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10099,
+      "outcome": "success",
+      "ticks": 89
+    },
+    {
+      "seed": 10100,
+      "outcome": "success",
+      "ticks": 119
+    },
+    {
+      "seed": 10101,
+      "outcome": "success",
+      "ticks": 104
+    },
+    {
+      "seed": 10102,
+      "outcome": "success",
+      "ticks": 57
+    },
+    {
+      "seed": 10103,
+      "outcome": "success",
+      "ticks": 66
+    },
+    {
+      "seed": 10104,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10105,
+      "outcome": "success",
+      "ticks": 126
+    },
+    {
+      "seed": 10106,
+      "outcome": "success",
+      "ticks": 60
+    },
+    {
+      "seed": 10107,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10108,
+      "outcome": "success",
+      "ticks": 73
+    },
+    {
+      "seed": 10109,
+      "outcome": "collision",
+      "ticks": 44
+    },
+    {
+      "seed": 10110,
+      "outcome": "success",
+      "ticks": 83
+    },
+    {
+      "seed": 10111,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10112,
+      "outcome": "success",
+      "ticks": 114
+    },
+    {
+      "seed": 10113,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10114,
+      "outcome": "success",
+      "ticks": 80
+    },
+    {
+      "seed": 10115,
+      "outcome": "collision",
+      "ticks": 3
+    },
+    {
+      "seed": 10116,
+      "outcome": "success",
+      "ticks": 59
+    },
+    {
+      "seed": 10117,
+      "outcome": "collision",
+      "ticks": 121
+    },
+    {
+      "seed": 10118,
+      "outcome": "success",
+      "ticks": 146
+    },
+    {
+      "seed": 10119,
+      "outcome": "success",
+      "ticks": 59
+    },
+    {
+      "seed": 10120,
+      "outcome": "success",
+      "ticks": 104
+    },
+    {
+      "seed": 10121,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10122,
+      "outcome": "success",
+      "ticks": 141
+    },
+    {
+      "seed": 10123,
+      "outcome": "success",
+      "ticks": 58
+    },
+    {
+      "seed": 10124,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10125,
+      "outcome": "success",
+      "ticks": 53
+    },
+    {
+      "seed": 10126,
+      "outcome": "success",
+      "ticks": 67
+    },
+    {
+      "seed": 10127,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10128,
+      "outcome": "collision",
+      "ticks": 174
+    },
+    {
+      "seed": 10129,
+      "outcome": "collision",
+      "ticks": 36
+    },
+    {
+      "seed": 10130,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10131,
+      "outcome": "success",
+      "ticks": 103
+    },
+    {
+      "seed": 10132,
+      "outcome": "collision",
+      "ticks": 10
+    },
+    {
+      "seed": 10133,
+      "outcome": "success",
+      "ticks": 88
+    },
+    {
+      "seed": 10134,
+      "outcome": "success",
+      "ticks": 97
+    },
+    {
+      "seed": 10135,
+      "outcome": "success",
+      "ticks": 82
+    },
+    {
+      "seed": 10136,
+      "outcome": "collision",
+      "ticks": 25
+    },
+    {
+      "seed": 10137,
+      "outcome": "collision",
+      "ticks": 35
+    },
+    {
+      "seed": 10138,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10139,
+      "outcome": "success",
+      "ticks": 85
+    },
+    {
+      "seed": 10140,
+      "outcome": "success",
+      "ticks": 162
+    },
+    {
+      "seed": 10141,
+      "outcome": "success",
+      "ticks": 65
+    },
+    {
+      "seed": 10142,
+      "outcome": "success",
+      "ticks": 56
+    },
+    {
+      "seed": 10143,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10144,
+      "outcome": "collision",
+      "ticks": 37
+    },
+    {
+      "seed": 10145,
+      "outcome": "success",
+      "ticks": 48
+    },
+    {
+      "seed": 10146,
+      "outcome": "success",
+      "ticks": 57
+    },
+    {
+      "seed": 10147,
+      "outcome": "success",
+      "ticks": 96
+    },
+    {
+      "seed": 10148,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10149,
+      "outcome": "success",
+      "ticks": 138
+    },
+    {
+      "seed": 10150,
+      "outcome": "success",
+      "ticks": 99
+    },
+    {
+      "seed": 10151,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10152,
+      "outcome": "collision",
+      "ticks": 34
+    },
+    {
+      "seed": 10153,
+      "outcome": "success",
+      "ticks": 114
+    },
+    {
+      "seed": 10154,
+      "outcome": "success",
+      "ticks": 54
+    },
+    {
+      "seed": 10155,
+      "outcome": "success",
+      "ticks": 91
+    },
+    {
+      "seed": 10156,
+      "outcome": "collision",
+      "ticks": 11
+    },
+    {
+      "seed": 10157,
+      "outcome": "success",
+      "ticks": 110
+    },
+    {
+      "seed": 10158,
+      "outcome": "success",
+      "ticks": 105
+    },
+    {
+      "seed": 10159,
+      "outcome": "collision",
+      "ticks": 28
+    },
+    {
+      "seed": 10160,
+      "outcome": "collision",
+      "ticks": 27
+    },
+    {
+      "seed": 10161,
+      "outcome": "success",
+      "ticks": 107
+    },
+    {
+      "seed": 10162,
+      "outcome": "success",
+      "ticks": 73
+    },
+    {
+      "seed": 10163,
+      "outcome": "success",
+      "ticks": 103
+    },
+    {
+      "seed": 10164,
+      "outcome": "success",
+      "ticks": 74
+    },
+    {
+      "seed": 10165,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10166,
+      "outcome": "success",
+      "ticks": 57
+    },
+    {
+      "seed": 10167,
+      "outcome": "success",
+      "ticks": 58
+    },
+    {
+      "seed": 10168,
+      "outcome": "success",
+      "ticks": 36
+    },
+    {
+      "seed": 10169,
+      "outcome": "success",
+      "ticks": 62
+    },
+    {
+      "seed": 10170,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10171,
+      "outcome": "collision",
+      "ticks": 13
+    },
+    {
+      "seed": 10172,
+      "outcome": "success",
+      "ticks": 111
+    },
+    {
+      "seed": 10173,
+      "outcome": "success",
+      "ticks": 81
+    },
+    {
+      "seed": 10174,
+      "outcome": "success",
+      "ticks": 118
+    },
+    {
+      "seed": 10175,
+      "outcome": "success",
+      "ticks": 74
+    },
+    {
+      "seed": 10176,
+      "outcome": "success",
+      "ticks": 60
+    },
+    {
+      "seed": 10177,
+      "outcome": "collision",
+      "ticks": 71
+    },
+    {
+      "seed": 10178,
+      "outcome": "success",
+      "ticks": 46
+    },
+    {
+      "seed": 10179,
+      "outcome": "success",
+      "ticks": 83
+    },
+    {
+      "seed": 10180,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10181,
+      "outcome": "collision",
+      "ticks": 15
+    },
+    {
+      "seed": 10182,
+      "outcome": "collision",
+      "ticks": 9
+    },
+    {
+      "seed": 10183,
+      "outcome": "success",
+      "ticks": 57
+    },
+    {
+      "seed": 10184,
+      "outcome": "success",
+      "ticks": 112
+    },
+    {
+      "seed": 10185,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10186,
+      "outcome": "success",
+      "ticks": 93
+    },
+    {
+      "seed": 10187,
+      "outcome": "success",
+      "ticks": 145
+    },
+    {
+      "seed": 10188,
+      "outcome": "success",
+      "ticks": 49
+    },
+    {
+      "seed": 10189,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10190,
+      "outcome": "collision",
+      "ticks": 73
+    },
+    {
+      "seed": 10191,
+      "outcome": "success",
+      "ticks": 72
+    },
+    {
+      "seed": 10192,
+      "outcome": "timeout",
+      "ticks": 312
+    },
+    {
+      "seed": 10193,
+      "outcome": "success",
+      "ticks": 99
+    },
+    {
+      "seed": 10194,
+      "outcome": "success",
+      "ticks": 96
+    },
+    {
+      "seed": 10195,
+      "outcome": "success",
+      "ticks": 71
+    },
+    {
+      "seed": 10196,
+      "outcome": "success",
+      "ticks": 65
+    },
+    {
+      "seed": 10197,
+      "outcome": "success",
+      "ticks": 70
+    },
+    {
+      "seed": 10198,
+      "outcome": "success",
+      "ticks": 108
+    },
+    {
+      "seed": 10199,
+      "outcome": "collision",
+      "ticks": 16
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+CQ6 vereist een geregistreerde voorkeur en geeft voor Dev geen resultaat: een ontbrekende voorkeur is onbekend, dus de robot moet Dev eerst vragen wat hij wil drinken.
+CQ6b geeft alle zeven dranken omdat FILTER NOT EXISTS ontbrekende vermijding behandelt als geen bekende uitsluiting (een geslotenwereldaanname voor die query), maar dit bewijst geen voorkeur of toestemming en is geen reden om zelf een drank te kiezen.

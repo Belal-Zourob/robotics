@@ -1,0 +1,106 @@
+[
+  [
+    "a",
+    "flat",
+    "fast-downward-opt",
+    {
+      "length": 6,
+      "expanded_length": 6,
+      "expansions": 9,
+      "seconds": 0.7741291999991518,
+      "replay": null,
+      "status": "SOLVED_SATISFICING"
+    }
+  ],
+  [
+    "a",
+    "macro",
+    "fast-downward-opt",
+    {
+      "length": 1,
+      "expanded_length": 6,
+      "expansions": 3,
+      "seconds": 0.7079223000037018,
+      "replay": null,
+      "status": "SOLVED_OPTIMALLY"
+    }
+  ],
+  [
+    "a",
+    "flat",
+    "fast-downward",
+    {
+      "length": 7,
+      "expanded_length": 7,
+      "expansions": 11,
+      "seconds": 0.5310396999993827,
+      "replay": null,
+      "status": "SOLVED_SATISFICING"
+    }
+  ],
+  [
+    "a",
+    "macro",
+    "fast-downward",
+    {
+      "length": 1,
+      "expanded_length": 6,
+      "expansions": 2,
+      "seconds": 0.5533414999954402,
+      "replay": null,
+      "status": "SOLVED_SATISFICING"
+    }
+  ],
+  [
+    "d",
+    "flat",
+    "fast-downward-opt",
+    {
+      "length": 12,
+      "expanded_length": 12,
+      "expansions": 35,
+      "seconds": 0.5205933999968693,
+      "replay": null,
+      "status": "SOLVED_SATISFICING"
+    }
+  ],
+  [
+    "d",
+    "macro",
+    "fast-downward-opt",
+    {
+      "length": 2,
+      "expanded_length": 12,
+      "expansions": 20,
+      "seconds": 0.6030374999972992,
+      "replay": null,
+      "status": "SOLVED_OPTIMALLY"
+    }
+  ],
+  [
+    "d",
+    "flat",
+    "fast-downward",
+    {
+      "length": 13,
+      "expanded_length": 13,
+      "expansions": 33,
+      "seconds": 0.5230163999949582,
+      "replay": null,
+      "status": "SOLVED_SATISFICING"
+    }
+  ],
+  [
+    "d",
+    "macro",
+    "fast-downward",
+    {
+      "length": 2,
+      "expanded_length": 12,
+      "expansions": 3,
+      "seconds": 0.5691699000017252,
+      "replay": null,
+      "status": "SOLVED_SATISFICING"
+    }
+  ]
+]

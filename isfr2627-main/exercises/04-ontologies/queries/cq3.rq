@@ -1,0 +1,6 @@
+# Which alcoholic drinks are in the apartment?
+PREFIX isfr: <https://isfr.tsiogkas.me/ontology/isfr#>
+PREFIX : <https://isfr.tsiogkas.me/ontology/apartment#>
+SELECT DISTINCT ?drink WHERE {
+ ?drink a :Alcoholic ; isfr:objectAt/isfr:inRoom ?room .
+} ORDER BY ?drink

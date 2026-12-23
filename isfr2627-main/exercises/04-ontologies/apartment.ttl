@@ -1,0 +1,153 @@
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix : <https://isfr.tsiogkas.me/ontology/apartment#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Content is authored knowledge; the container alone does not identify a drink.
+:Alcoholic a owl:Class ; rdfs:subClassOf isfr:Drink ; owl:disjointWith :NonAlcoholic .
+:NonAlcoholic a owl:Class ; rdfs:subClassOf isfr:Drink .
+:Fizzy a owl:Class ; rdfs:subClassOf isfr:Drink .
+:Beer a owl:Class ; rdfs:subClassOf :Alcoholic, :Fizzy .
+:Wine a owl:Class ; rdfs:subClassOf :Alcoholic .
+:Cola a owl:Class ; rdfs:subClassOf :NonAlcoholic, :Fizzy .
+:Water a owl:Class ; rdfs:subClassOf :NonAlcoholic .
+:OrangeJuice a owl:Class ; rdfs:subClassOf :NonAlcoholic .
+
+:Bathroom a owl:Class ; rdfs:subClassOf isfr:Room .
+:Bedroom a owl:Class ; rdfs:subClassOf isfr:Room .
+[ owl:intersectionOf ( isfr:Room
+    [ a owl:Restriction ; owl:onProperty isfr:contains ; owl:someValuesFrom isfr:Toilet ] ) ]
+    rdfs:subClassOf :Bathroom .
+[ owl:intersectionOf ( isfr:Room
+    [ a owl:Restriction ; owl:onProperty isfr:contains ; owl:someValuesFrom isfr:Bed ] ) ]
+    rdfs:subClassOf :Bedroom .
+
+# Rooms deliberately have no asserted specialist type.
+:bathroom_1 a isfr:Room ; rdfs:label "bathroom_1" .
+:corridor a isfr:Room ; rdfs:label "corridor" .
+:garden a isfr:Room ; rdfs:label "garden" .
+:kitchen a isfr:Room ; rdfs:label "kitchen" .
+:living_room_1 a isfr:Room ; rdfs:label "living_room_1" .
+:living_room_2 a isfr:Room ; rdfs:label "living_room_2" .
+:room_1 a isfr:Room ; rdfs:label "room_1" .
+:room_2 a isfr:Room ; rdfs:label "room_2" .
+:wc a isfr:Room ; rdfs:label "wc" .
+
+# Places and objects from inventory.md; furniture and its contents share a place.
+:armchair_1_place a isfr:Place ; isfr:inRoom :room_2 .
+:armchair_3_place a isfr:Place ; isfr:inRoom :room_1 .
+:armchair_4_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:bathroom_sink_place a isfr:Place ; isfr:inRoom :wc .
+:bathtube_place a isfr:Place ; isfr:inRoom :bathroom_1 .
+:bed_1_place a isfr:Place ; isfr:inRoom :room_2 .
+:bed_place a isfr:Place ; isfr:inRoom :room_1 .
+:chair_1_1_place a isfr:Place ; isfr:inRoom :living_room_2 .
+:chair_1_2_place a isfr:Place ; isfr:inRoom :living_room_2 .
+:chair_1_3_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:chair_1_4_place a isfr:Place ; isfr:inRoom :living_room_2 .
+:chair_1_5_place a isfr:Place ; isfr:inRoom :living_room_2 .
+:chair_1_6_place a isfr:Place ; isfr:inRoom :living_room_2 .
+:chair_1_7_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:chair_4_1_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:desk_2_place a isfr:Place ; isfr:inRoom :room_1 .
+:fridge_1_place a isfr:Place ; isfr:inRoom :kitchen .
+:oven_1_place a isfr:Place ; isfr:inRoom :kitchen .
+:oven_2_place a isfr:Place ; isfr:inRoom :kitchen .
+:round_table_place a isfr:Place ; isfr:inRoom :kitchen .
+:sink_1_place a isfr:Place ; isfr:inRoom :kitchen .
+:sink_2_place a isfr:Place ; isfr:inRoom :bathroom_1 .
+:sofa_2_1_place a isfr:Place ; isfr:inRoom :garden .
+:sofa_2_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:sofa_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:table_1_place a isfr:Place ; isfr:inRoom :living_room_2 .
+:table_2_place a isfr:Place ; isfr:inRoom :room_1 .
+:table_3_place a isfr:Place ; isfr:inRoom :room_1 .
+:table_4_place a isfr:Place ; isfr:inRoom :room_2 .
+:table_5_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:table_place a isfr:Place ; isfr:inRoom :garden .
+:television_place a isfr:Place ; isfr:inRoom :living_room_1 .
+:toilet_1_place a isfr:Place ; isfr:inRoom :bathroom_1 .
+:toilet_place a isfr:Place ; isfr:inRoom :wc .
+:washing_machine_place a isfr:Place ; isfr:inRoom :kitchen .
+:wooden_chair_1_place a isfr:Place ; isfr:inRoom :kitchen .
+:wooden_chair_2_place a isfr:Place ; isfr:inRoom :room_1 .
+:wooden_chair_3_place a isfr:Place ; isfr:inRoom :kitchen .
+:wooden_chair_4_place a isfr:Place ; isfr:inRoom :kitchen .
+:wooden_chair_5_place a isfr:Place ; isfr:inRoom :kitchen .
+:wooden_chair_6_place a isfr:Place ; isfr:inRoom :kitchen .
+:worktop_1_place a isfr:Place ; isfr:inRoom :kitchen .
+:worktop_2_place a isfr:Place ; isfr:inRoom :kitchen .
+:worktop_3_place a isfr:Place ; isfr:inRoom :kitchen .
+:worktop_4_place a isfr:Place ; isfr:inRoom :kitchen .
+:worktop_place a isfr:Place ; isfr:inRoom :kitchen .
+
+:sink_2 a isfr:BathroomSink ; rdfs:label "sink(2)" ; isfr:objectAt :sink_2_place .
+:bathtube a isfr:Bathtub ; rdfs:label "bathtube" ; isfr:objectAt :bathtube_place .
+:toilet_1 a isfr:Toilet ; rdfs:label "toilet(1)" ; isfr:objectAt :toilet_1_place .
+:sofa_2_1 a isfr:Sofa ; rdfs:label "sofa 2(1)" ; isfr:objectAt :sofa_2_1_place .
+:table a isfr:Table ; rdfs:label "table" ; isfr:objectAt :table_place .
+:water_bottle a isfr:Bottle, :Water ; rdfs:label "water bottle" ; isfr:objectAt :round_table_place .
+:wooden_chair_1 a isfr:Chair ; rdfs:label "wooden chair(1)" ; isfr:objectAt :wooden_chair_1_place .
+:wooden_chair_3 a isfr:Chair ; rdfs:label "wooden chair(3)" ; isfr:objectAt :wooden_chair_3_place .
+:wooden_chair_4 a isfr:Chair ; rdfs:label "wooden chair(4)" ; isfr:objectAt :wooden_chair_4_place .
+:wooden_chair_5 a isfr:Chair ; rdfs:label "wooden chair(5)" ; isfr:objectAt :wooden_chair_5_place .
+:wooden_chair_6 a isfr:Chair ; rdfs:label "wooden chair(6)" ; isfr:objectAt :wooden_chair_6_place .
+:fridge_1 a isfr:Fridge ; rdfs:label "fridge(1)" ; isfr:objectAt :fridge_1_place .
+:glass a isfr:Glass ; rdfs:label "glass" ; isfr:objectAt :round_table_place .
+:glass_8 a isfr:Glass ; rdfs:label "glass(8)" ; isfr:objectAt :round_table_place .
+:sink_1 a isfr:KitchenSink ; rdfs:label "sink(1)" ; isfr:objectAt :sink_1_place .
+:oven_1 a isfr:Oven ; rdfs:label "oven(1)" ; isfr:objectAt :oven_1_place .
+:oven_2 a isfr:Oven ; rdfs:label "oven(2)" ; isfr:objectAt :oven_2_place .
+:round_table a isfr:Table ; rdfs:label "round table" ; isfr:objectAt :round_table_place .
+:washing_machine a isfr:WashingMachine ; rdfs:label "washing machine" ; isfr:objectAt :washing_machine_place .
+:worktop a isfr:Worktop ; rdfs:label "worktop" ; isfr:objectAt :worktop_place .
+:worktop_1 a isfr:Worktop ; rdfs:label "worktop(1)" ; isfr:objectAt :worktop_1_place .
+:worktop_2 a isfr:Worktop ; rdfs:label "worktop(2)" ; isfr:objectAt :worktop_2_place .
+:worktop_3 a isfr:Worktop ; rdfs:label "worktop(3)" ; isfr:objectAt :worktop_3_place .
+:worktop_4 a isfr:Worktop ; rdfs:label "worktop(4)" ; isfr:objectAt :worktop_4_place .
+:armchair_4 a isfr:Armchair ; rdfs:label "armchair(4)" ; isfr:objectAt :armchair_4_place .
+:beer_bottle a isfr:Bottle, :Beer ; rdfs:label "beer bottle" ; isfr:objectAt :table_5_place .
+:beer_bottle_1 a isfr:Bottle, :Beer ; rdfs:label "beer bottle(1)" ; isfr:objectAt :table_5_place .
+:beer_bottle_2 a isfr:Bottle, :Beer ; rdfs:label "beer bottle(2)" ; isfr:objectAt :table_5_place .
+:can a isfr:Can, :Cola ; rdfs:label "can" ; isfr:objectAt :table_5_place .
+:chair_1_3 a isfr:Chair ; rdfs:label "chair 1(3)" ; isfr:objectAt :chair_1_3_place .
+:chair_1_7 a isfr:Chair ; rdfs:label "chair 1(7)" ; isfr:objectAt :chair_1_7_place .
+:chair_4_1 a isfr:Chair ; rdfs:label "chair 4(1)" ; isfr:objectAt :chair_4_1_place .
+:sofa a isfr:Sofa ; rdfs:label "sofa" ; isfr:objectAt :sofa_place .
+:sofa_2 a isfr:Sofa ; rdfs:label "sofa 2" ; isfr:objectAt :sofa_2_place .
+:table_5 a isfr:Table ; rdfs:label "table(5)" ; isfr:objectAt :table_5_place .
+:television a isfr:Television ; rdfs:label "television" ; isfr:objectAt :television_place .
+:carafe a isfr:Carafe, :Water ; rdfs:label "carafe" ; isfr:objectAt :table_1_place .
+:carafe_1 a isfr:Carafe, :OrangeJuice ; rdfs:label "carafe(1)" ; isfr:objectAt :table_1_place .
+:chair_1_1 a isfr:Chair ; rdfs:label "chair 1(1)" ; isfr:objectAt :chair_1_1_place .
+:chair_1_2 a isfr:Chair ; rdfs:label "chair 1(2)" ; isfr:objectAt :chair_1_2_place .
+:chair_1_4 a isfr:Chair ; rdfs:label "chair 1(4)" ; isfr:objectAt :chair_1_4_place .
+:chair_1_5 a isfr:Chair ; rdfs:label "chair 1(5)" ; isfr:objectAt :chair_1_5_place .
+:chair_1_6 a isfr:Chair ; rdfs:label "chair 1(6)" ; isfr:objectAt :chair_1_6_place .
+:table_1 a isfr:Table ; rdfs:label "table(1)" ; isfr:objectAt :table_1_place .
+:wine_glass_1 a isfr:WineGlass ; rdfs:label "wine glass(1)" ; isfr:objectAt :table_1_place .
+:wine_glass_2 a isfr:WineGlass ; rdfs:label "wine glass(2)" ; isfr:objectAt :table_1_place .
+:wine_glass_3 a isfr:WineGlass ; rdfs:label "wine glass(3)" ; isfr:objectAt :table_1_place .
+:wine_glass_4 a isfr:WineGlass ; rdfs:label "wine glass(4)" ; isfr:objectAt :table_1_place .
+:wine_glass_5 a isfr:WineGlass ; rdfs:label "wine glass(5)" ; isfr:objectAt :table_1_place .
+:wine_glass_6 a isfr:WineGlass ; rdfs:label "wine glass(6)" ; isfr:objectAt :table_1_place .
+:wine_glass_7 a isfr:WineGlass ; rdfs:label "wine glass(7)" ; isfr:objectAt :table_1_place .
+:wineglass a isfr:WineGlass ; rdfs:label "wineglass" ; isfr:objectAt :table_1_place .
+:armchair_3 a isfr:Armchair ; rdfs:label "armchair(3)" ; isfr:objectAt :armchair_3_place .
+:bed a isfr:Bed ; rdfs:label "bed" ; isfr:objectAt :bed_place .
+:wooden_chair_2 a isfr:Chair ; rdfs:label "wooden chair(2)" ; isfr:objectAt :wooden_chair_2_place .
+:desk_2 a isfr:Desk ; rdfs:label "desk(2)" ; isfr:objectAt :desk_2_place .
+:table_2 a isfr:Table ; rdfs:label "table(2)" ; isfr:objectAt :table_2_place .
+:table_3 a isfr:Table ; rdfs:label "table(3)" ; isfr:objectAt :table_3_place .
+:armchair_1 a isfr:Armchair ; rdfs:label "armchair(1)" ; isfr:objectAt :armchair_1_place .
+:bed_1 a isfr:Bed ; rdfs:label "bed(1)" ; isfr:objectAt :bed_1_place .
+:table_4 a isfr:Table ; rdfs:label "table(4)" ; isfr:objectAt :table_4_place .
+:bathroom_sink a isfr:BathroomSink ; rdfs:label "bathroom sink" ; isfr:objectAt :bathroom_sink_place .
+:toilet a isfr:Toilet ; rdfs:label "toilet" ; isfr:objectAt :toilet_place .
+
+# Empty glasses remain containers, not drinks.
+:ana a isfr:Person ; rdfs:label "Ana" ; isfr:prefers :Water .
+:ben a isfr:Person ; rdfs:label "Ben" ; isfr:prefers :Beer .
+:chloe a isfr:Person ; rdfs:label "Chloe" ; isfr:prefers :NonAlcoholic ; isfr:avoids :Fizzy .
+:eve a isfr:Person ; rdfs:label "Eve" ; isfr:prefers :Wine .
+:dev a isfr:Person ; rdfs:label "Dev" .

@@ -1,0 +1,17 @@
+<mujoco model="isfr placement scene">
+  <include file="tiago_isfr.xml"/>
+  <worldbody>
+    <geom name="floor" type="plane" size="0 0 1" contype="1" conaffinity="1" group="0" rgba="0.8 0.8 0.8 1"/>
+    <geom name="table_top" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.6 0.4 0.2 1"/>
+    <geom name="table_leg_0" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.6 0.4 0.2 1"/>
+    <geom name="table_leg_1" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.6 0.4 0.2 1"/>
+    <geom name="table_leg_2" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.6 0.4 0.2 1"/>
+    <geom name="table_leg_3" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.6 0.4 0.2 1"/>
+    <geom name="wall_0" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.9 0.9 0.9 1"/>
+    <geom name="wall_1" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.9 0.9 0.9 1"/>
+    <geom name="clutter_0" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.3 0.5 0.8 1"/>
+    <geom name="clutter_1" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.3 0.5 0.8 1"/>
+    <geom name="clutter_2" type="box" size="0.1 0.1 0.1" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.3 0.5 0.8 1"/>
+    <geom name="can" type="cylinder" size="0.033 0.06" pos="100 100 -10" contype="1" conaffinity="1" group="3" rgba="0.8 0.1 0.1 1"/>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,49 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackgroundLight.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/Floor.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/tables/protos/Table.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/drinks/protos/Can.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/solids/protos/SolidBox.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago/protos/Tiago.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/pal_robotics/tiago_extensions/protos/TiagoRobotiqGripper.proto"
+
+WorldInfo {
+  info [
+    "ISFR base placement transfer world (P1.3a)."
+  ]
+  title "isfr placement"
+}
+Viewpoint {
+  orientation 0.03336967170597295 0.9530298469651569 -0.30103251619020366 0.23158738060492845
+  position -2.9512400164226666 0.800455877614138 1.6629566042692936
+}
+TexturedBackground {
+}
+TexturedBackgroundLight {
+}
+Floor {
+}
+Table {
+  translation 1.9 0.46 0.18
+  size 0.6 0.8 0.74
+}
+Can {
+  translation 1.66 0.43 0.991
+}
+SolidBox {
+  translation 2.26 0 0.5
+  name "wall"
+  size 0.1 3 1
+}
+SolidBox {
+  translation 0 1 0.15
+  name "floor box"
+  size 0.3 0.3 0.3
+}
+Tiago {
+  controller "isfr_bridge"
+  endEffectorSlot TiagoRobotiqGripper {
+  }
+}

@@ -1,0 +1,150 @@
+# The ISFR base ontology. Students extend it; the namespace is fixed for the
+# whole course. Week 4's terms, then week 5's map and meta-actions. Design: docs/specs/2026-09-11-d3-knowledge-graph.md and
+# docs/specs/2026-10-04-week-4-bundle.md.
+
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+<https://isfr.tsiogkas.me/ontology/isfr> a owl:Ontology ;
+    rdfs:label "ISFR base ontology" .
+
+isfr:cocoClass a owl:AnnotationProperty ;
+    rdfs:comment "The COCO class name the detector returns for this class." .
+
+# --- Space -------------------------------------------------------------
+
+isfr:Region a owl:Class .
+isfr:Room a owl:Class ; rdfs:subClassOf isfr:Region .
+isfr:Corridor a owl:Class ; rdfs:subClassOf isfr:Region .
+isfr:Place a owl:Class ;
+    rdfs:comment "Somewhere the robot can recognise and stop." .
+
+isfr:inRoom a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain isfr:Place ; rdfs:range isfr:Region .
+
+# --- Objects -----------------------------------------------------------
+
+isfr:PhysicalObject a owl:Class .
+isfr:Furniture a owl:Class ; rdfs:subClassOf isfr:PhysicalObject .
+isfr:Appliance a owl:Class ; rdfs:subClassOf isfr:PhysicalObject .
+
+isfr:Table a owl:Class ; rdfs:subClassOf isfr:Furniture ; isfr:cocoClass "dining table" .
+isfr:Desk a owl:Class ; rdfs:subClassOf isfr:Furniture .
+isfr:Worktop a owl:Class ; rdfs:subClassOf isfr:Furniture .
+isfr:Chair a owl:Class ; rdfs:subClassOf isfr:Furniture ; isfr:cocoClass "chair" .
+isfr:Sofa a owl:Class ; rdfs:subClassOf isfr:Furniture ; isfr:cocoClass "couch" .
+isfr:Armchair a owl:Class ; rdfs:subClassOf isfr:Furniture .
+isfr:Bed a owl:Class ; rdfs:subClassOf isfr:Furniture ; isfr:cocoClass "bed" .
+isfr:Bathtub a owl:Class ; rdfs:subClassOf isfr:Furniture .
+isfr:Toilet a owl:Class ; rdfs:subClassOf isfr:Furniture ; isfr:cocoClass "toilet" .
+
+isfr:Sink a owl:Class ; rdfs:subClassOf isfr:Furniture ; isfr:cocoClass "sink" .
+isfr:KitchenSink a owl:Class ; rdfs:subClassOf isfr:Sink .
+isfr:BathroomSink a owl:Class ; rdfs:subClassOf isfr:Sink .
+
+isfr:Fridge a owl:Class ; rdfs:subClassOf isfr:Appliance ; isfr:cocoClass "refrigerator" .
+isfr:Oven a owl:Class ; rdfs:subClassOf isfr:Appliance ; isfr:cocoClass "oven" .
+isfr:Television a owl:Class ; rdfs:subClassOf isfr:Appliance ; isfr:cocoClass "tv" .
+isfr:WashingMachine a owl:Class ; rdfs:subClassOf isfr:Appliance .
+
+isfr:objectAt a owl:ObjectProperty ;
+    rdfs:domain isfr:PhysicalObject ; rdfs:range isfr:Place .
+
+# A region contains an object when one of its places has that object.
+isfr:contains a owl:ObjectProperty ;
+    owl:propertyChainAxiom ( [ owl:inverseOf isfr:inRoom ]
+                             [ owl:inverseOf isfr:objectAt ] ) .
+
+# --- Room types --------------------------------------------------------
+# Room types are inferred from what a room contains, never asserted.
+
+isfr:Kitchen a owl:Class ; rdfs:subClassOf isfr:Room .
+
+[ owl:intersectionOf ( isfr:Room
+                       [ a owl:Restriction ;
+                         owl:onProperty isfr:contains ;
+                         owl:someValuesFrom isfr:KitchenSink ] ) ]
+    rdfs:subClassOf isfr:Kitchen .
+
+# --- Drinks ------------------------------------------------------------
+# A drink individual is the item the robot carries. It has a container
+# class, which the detector can ground, and a content class, which only
+# authored knowledge supplies: :beer1 a isfr:Bottle, :Beer .
+
+isfr:Drink a owl:Class ; rdfs:subClassOf isfr:PhysicalObject .
+isfr:Container a owl:Class ; rdfs:subClassOf isfr:PhysicalObject .
+isfr:Bottle a owl:Class ; rdfs:subClassOf isfr:Container ; isfr:cocoClass "bottle" .
+isfr:Can a owl:Class ; rdfs:subClassOf isfr:Container .
+isfr:Glass a owl:Class ; rdfs:subClassOf isfr:Container ; isfr:cocoClass "cup" .
+isfr:WineGlass a owl:Class ; rdfs:subClassOf isfr:Glass ; isfr:cocoClass "wine glass" .
+isfr:Carafe a owl:Class ; rdfs:subClassOf isfr:Container .
+
+# --- People ------------------------------------------------------------
+# prefers and avoids take a drink class as their value (OWL 2 punning):
+# :ana isfr:prefers :Water .
+
+isfr:Person a owl:Class ; isfr:cocoClass "person" .
+isfr:prefers a owl:ObjectProperty ; rdfs:domain isfr:Person .
+isfr:avoids a owl:ObjectProperty ; rdfs:domain isfr:Person .
+
+# --- The map (week 5) --------------------------------------------------
+# No term here carries a world-frame pose. A hint is the target place's
+# frame in the source place's frame; a pose is an object's position in the
+# frame of the place it was seen from. Design: D3 spec, section 2.
+
+isfr:Anchor a owl:Class ;
+    rdfs:comment "What the robot perceives at a place." .
+isfr:GapAnchor a owl:Class ; rdfs:subClassOf isfr:Anchor ;
+    rdfs:comment "An opening in the lidar scan: a doorway or a corridor junction." .
+isfr:ObjectAnchor a owl:Class ; rdfs:subClassOf isfr:Anchor ;
+    rdfs:comment "An object the detector returns, named by its ontology class." .
+
+isfr:anchoredBy a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain isfr:Place ; rdfs:range isfr:Anchor .
+isfr:joins a owl:ObjectProperty ;
+    rdfs:domain isfr:GapAnchor ;
+    rdfs:comment "An ordered pair of regions, as an RDF list. The gap's x axis points from the first into the second." .
+isfr:width a owl:DatatypeProperty ; rdfs:domain isfr:GapAnchor ;
+    rdfs:comment "Metres." .
+isfr:anchorClass a owl:ObjectProperty ; rdfs:domain isfr:ObjectAnchor ;
+    rdfs:comment "The ontology class of the anchoring object, such as isfr:KitchenSink." .
+isfr:approach a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain isfr:Place .
+isfr:standOff a owl:DatatypeProperty ;
+    rdfs:comment "Metres from the approach pose to the anchoring object." .
+
+isfr:Edge a owl:Class .
+isfr:from a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain isfr:Edge ; rdfs:range isfr:Place .
+isfr:to a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain isfr:Edge ; rdfs:range isfr:Place .
+isfr:hint a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:domain isfr:Edge .
+isfr:x a owl:DatatypeProperty ; rdfs:comment "Metres." .
+isfr:y a owl:DatatypeProperty ; rdfs:comment "Metres." .
+isfr:yaw a owl:DatatypeProperty ; rdfs:comment "Radians, anticlockwise." .
+isfr:blocked a owl:DatatypeProperty ; rdfs:domain isfr:Edge ;
+    rdfs:comment "Set in the belief graph when the robot finds the edge impassable." .
+isfr:pose a owl:ObjectProperty , owl:FunctionalProperty ;
+    rdfs:domain isfr:PhysicalObject ;
+    rdfs:comment "Position relative to the place in isfr:objectAt." .
+
+# --- Meta-actions (week 5) ---------------------------------------------
+# A meta-action is named by its rdfs:label. Its preconditions and effects
+# are derived from its steps and never declared (D3 spec, section 4).
+
+isfr:MetaAction a owl:Class .
+isfr:Parameter a owl:Class .
+isfr:Step a owl:Class .
+isfr:parameter a owl:ObjectProperty ;
+    rdfs:domain isfr:MetaAction ; rdfs:range isfr:Parameter .
+isfr:parameterIndex a owl:DatatypeProperty ; rdfs:domain isfr:Parameter .
+isfr:variable a owl:DatatypeProperty ; rdfs:domain isfr:Parameter ;
+    rdfs:comment "A PDDL variable, such as \"?drink\"." .
+isfr:parameterClass a owl:ObjectProperty ; rdfs:domain isfr:Parameter .
+isfr:step a owl:ObjectProperty ;
+    rdfs:domain isfr:MetaAction ; rdfs:range isfr:Step .
+isfr:stepIndex a owl:DatatypeProperty ; rdfs:domain isfr:Step .
+isfr:call a owl:DatatypeProperty ; rdfs:domain isfr:Step ;
+    rdfs:comment "A skill or meta-action applied to variables, in PDDL shape, such as \"(grasp ?drink ?src)\"." .

@@ -1,0 +1,28 @@
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix :     <https://isfr.tsiogkas.me/apartment#> .
+
+# Leave this one as it is. A correct validate or derive rejects it.
+:grasp_twice a isfr:MetaAction ;
+    rdfs:label "grasp-twice" ;
+    isfr:parameter [ isfr:parameterIndex 0 ; isfr:variable "?obj" ; isfr:parameterClass isfr:Container ] ,
+                   [ isfr:parameterIndex 1 ; isfr:variable "?place" ; isfr:parameterClass isfr:Place ] ;
+    isfr:step [ isfr:stepIndex 0 ; isfr:call "(grasp ?obj ?place)" ] ,
+              [ isfr:stepIndex 1 ; isfr:call "(grasp ?obj ?place)" ] .
+
+# Preconditions and effects are derived from these six steps.
+:fetch a isfr:MetaAction ;
+    rdfs:label "fetch" ;
+    isfr:parameter
+        [ isfr:parameterIndex 0 ; isfr:variable "?from" ; isfr:parameterClass isfr:Place ],
+        [ isfr:parameterIndex 1 ; isfr:variable "?src" ; isfr:parameterClass isfr:Place ],
+        [ isfr:parameterIndex 2 ; isfr:variable "?drink" ; isfr:parameterClass isfr:Drink ],
+        [ isfr:parameterIndex 3 ; isfr:variable "?dst" ; isfr:parameterClass isfr:Place ],
+        [ isfr:parameterIndex 4 ; isfr:variable "?person" ; isfr:parameterClass isfr:Person ] ;
+    isfr:step
+        [ isfr:stepIndex 0 ; isfr:call "(navigate-to ?from ?src)" ],
+        [ isfr:stepIndex 1 ; isfr:call "(place-base-for ?drink ?src)" ],
+        [ isfr:stepIndex 2 ; isfr:call "(reach-to ?drink)" ],
+        [ isfr:stepIndex 3 ; isfr:call "(grasp ?drink ?src)" ],
+        [ isfr:stepIndex 4 ; isfr:call "(navigate-to ?src ?dst)" ],
+        [ isfr:stepIndex 5 ; isfr:call "(hand-over ?drink ?person ?dst)" ] .

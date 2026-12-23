@@ -1,0 +1,102 @@
+@prefix isfr: <https://isfr.tsiogkas.me/ontology/isfr#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix : <https://isfr.tsiogkas.me/apartment#> .
+
+# Only relative edge hints belong here. World poses live in approach.csv.
+:living_room_1 a isfr:Room .
+:living_room_2 a isfr:Room .
+:kitchen a isfr:Room .
+
+# The dining table and chairs occupy the upper part of opening(2).
+# The lower free segment is approximated as 0.83 m wide; its midpoint
+# defines living_rooms_gap. This is a map hint, not a collision certificate.
+
+:kitchen_door a isfr:Place ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 1.0 ;
+        isfr:joins ( :living_room_1 :kitchen ) ] .
+
+:round_table_place a isfr:Place ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.421452 ] .
+
+:sink_place a isfr:Place ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:KitchenSink ] ;
+    isfr:approach [ isfr:standOff 0.913947 ] .
+
+:oven_place a isfr:Place ;
+    isfr:inRoom :kitchen ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Oven ] ;
+    isfr:approach [ isfr:standOff 1.142804 ] .
+
+:coffee_table_place a isfr:Place ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.109847 ] .
+
+:coffee_table_south_place a isfr:Place ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 0.894293 ] .
+
+:sofa_place a isfr:Place ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Sofa ] ;
+    isfr:approach [ isfr:standOff 1.545535 ] .
+
+:living_rooms_gap a isfr:Place ;
+    isfr:inRoom :living_room_2 ;
+    isfr:anchoredBy [ a isfr:GapAnchor ; isfr:width 0.83 ;
+        isfr:joins ( :living_room_2 :living_room_1 ) ] .
+
+:dining_table_place a isfr:Place ;
+    isfr:inRoom :living_room_2 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.209731 ] .
+
+# Each edge is authored once. The library derives its inverse.
+
+:kitchen_door_to_round_table_place a isfr:Edge ;
+    isfr:from :kitchen_door ; isfr:to :round_table_place ;
+    isfr:hint [ isfr:x 1.53000000 ; isfr:y 1.41000000 ; isfr:yaw -0.95800000 ] .
+
+:round_table_place_to_sink_place a isfr:Edge ;
+    isfr:from :round_table_place ; isfr:to :sink_place ;
+    isfr:hint [ isfr:x -0.71463161 ; isfr:y 0.27018819 ; isfr:yaw -2.49518531 ] .
+
+:sink_place_to_oven_place a isfr:Edge ;
+    isfr:from :sink_place ; isfr:to :oven_place ;
+    isfr:hint [ isfr:x -0.17825271 ; isfr:y -0.42511877 ; isfr:yaw -1.58000000 ] .
+
+:kitchen_door_to_coffee_table_south_place a isfr:Edge ;
+    isfr:from :kitchen_door ; isfr:to :coffee_table_south_place ;
+    isfr:hint [ isfr:x -2.06000000 ; isfr:y 0.40000000 ; isfr:yaw 1.90000000 ] .
+
+
+:coffee_table_south_place_to_sofa_place a isfr:Edge ;
+    isfr:from :coffee_table_south_place ; isfr:to :sofa_place ;
+    isfr:hint [ isfr:x 0.61778547 ; isfr:y 2.27229864 ; isfr:yaw -1.02500000 ] .
+
+:sofa_place_to_living_rooms_gap a isfr:Edge ;
+    isfr:from :sofa_place ; isfr:to :living_rooms_gap ;
+    isfr:hint [ isfr:x -0.42307332 ; isfr:y 1.73125214 ; isfr:yaw -0.87500000 ] .
+
+:living_rooms_gap_to_dining_table_place a isfr:Edge ;
+    isfr:from :living_rooms_gap ; isfr:to :dining_table_place ;
+    isfr:hint [ isfr:x -0.20000000 ; isfr:y 0.11500000 ; isfr:yaw 1.75000000 ] .
+
+# Intermediate view on the east side: the connection goes around the table.
+:coffee_table_east_place a isfr:Place ;
+    isfr:inRoom :living_room_1 ;
+    isfr:anchoredBy [ a isfr:ObjectAnchor ; isfr:anchorClass isfr:Table ] ;
+    isfr:approach [ isfr:standOff 1.114029 ] .
+
+:coffee_table_south_place_to_coffee_table_east_place a isfr:Edge ;
+    isfr:from :coffee_table_south_place ; isfr:to :coffee_table_east_place ;
+    isfr:hint [ isfr:x 0.51221603 ; isfr:y -1.28457570 ; isfr:yaw 1.24159265 ] .
+
+:coffee_table_east_place_to_coffee_table_place a isfr:Edge ;
+    isfr:from :coffee_table_east_place ; isfr:to :coffee_table_place ;
+    isfr:hint [ isfr:x 1.05000000 ; isfr:y -1.10000000 ; isfr:yaw 1.34159265 ] .

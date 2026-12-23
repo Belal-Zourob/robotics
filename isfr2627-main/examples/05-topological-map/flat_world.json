@@ -1,0 +1,12 @@
+{
+	"objects": [
+		{"name": "counter", "class": "Worktop", "room": "kitchen_corner", "on": "", "x": 3.0, "y": 0.3},
+		{"name": "sink", "class": "KitchenSink", "room": "kitchen_corner", "on": "", "x": 3.0, "y": -0.3},
+		{"name": "water bottle", "class": "Bottle", "room": "kitchen_corner", "on": "counter", "x": 2.8, "y": 0.3},
+		{"name": "bed", "class": "Bed", "room": "sleeping_corner", "on": "", "x": 1.38, "y": -3.0}
+	],
+	"walls": [
+		{"name": "hall wall", "x": 0.0, "y": 1.75, "yaw": 0.0, "size": [0.1, 2.5]},
+		{"name": "partition", "x": 3.2, "y": -1.0, "yaw": 0.0, "size": [2.6, 0.1]}
+	]
+}
