@@ -1,170 +1,120 @@
-# Project: een drankje ophalen in het bestaande appartement
+# TODO eindproject: de robot haalt een drankje
 
-Scope afgesproken op 1 december 2026: hetzelfde appartement/floorplan, eerst één drankje en één vaste ontvanger. Obstakels ontwijken en verdergaan; bij een afgesloten doorgang een omweg zoeken. Als geen route bestaat, begrensd stoppen met een duidelijke reden.
+Herschreven op 23 december 2026, op basis van de mail van de lector en een controle van de code.
+De vorige versie staat nog in de git-geschiedenis.
 
-De aangeleverde cursustekst bevestigt de fetch-taak, code, kort verslag en presentatie. Integratie en inzicht worden beoordeeld. De stappen hieronder zijn onze aanpak, geen officiële rubric of voorafgaande garantie. Een vinkje betekent: uitgevoerd én gecontroleerd. Bewaar per proef het commando, de beginstaat, het resultaat en relevante logs.
+**Doel:** met één commando haalt de robot in Webots een bierfles van het werkblad in de keuken en zet die op de salontafel bij Ann. Gaat er onderweg iets mis, dan herstelt hij dat zelf.
 
-## P1. Projectbasis herstellen
+**Regel:** vink iets pas af als je het zelf hebt zien werken. Bewaar bij elke Webots-proef het commando, het log en het resultaat.
 
-- [ ] De vier fouten uit de algemene testreeks afzonderlijk reproduceren: één Gymnasium-observatietest en drie wereldtests.
-- [ ] Voor het gedeelde observatieobject de oorzaak en passende oplossing bepalen; bijvoorbeeld een projectadapter of aantoonbaar compatibele afhankelijkheden. Geen tests uitschakelen om groen te krijgen.
-- [ ] Wereld A/B/C vergelijken en lokale wijzigingen eerst back-uppen; de gewenste startpose vastleggen voordat bestanden worden aangepast.
-- [ ] Betrokken tests opnieuw draaien; eventuele cursusfouten en gevolgen documenteren. De cursusinfrastructuur niet stilzwijgend aanpassen.
-- [ ] Eigen implementatie onder `project/` zetten; opgeloste oefeningen als referentie behouden en Git-versiebeheer voor de eigen code voorzien.
+## Wat de lector vraagt
 
-**Controle:** geen onverklaarde fouten in de hergebruikte onderdelen. Geen lange retraining starten voor alleen een checkerprobleem.
+Cijfer = 0,6 × integratie + 0,4 × begrip. Dit is een voorbeeldrubriek; een uitgebreidere versie komt nog op de website.
 
-## P2. Eén wereld, beginstaat en afleverdoel
+Voor 16 tot 20 op **integratie**:
 
-- [ ] `webots/worlds/isfr_apartment.wbt`, het bijbehorende floorplan, `data/apartment/map.ttl` en de inventaris onderling controleren.
-- [ ] De volledige bestaande appartementkaart als projectbasis nemen; de kleine kaart uit oefening 05 blijft referentie. Geen verschillende oefeninventarissen mengen en geen nieuw floorplan bouwen.
-- [ ] Eén fles op één tafel/werkblad kiezen; physics, massa en botsingsgeometrie controleren zodat die echt grijpbaar is.
-- [ ] Eén bekende robotstartplaats en één vaste ontvangerplaats vastleggen.
-- [ ] Aflevering concreet definiëren: gecontroleerd aanbieden/loslaten of neerzetten op een afgesproken aflevervlak bij de persoon. Bewijs van succes kiezen vóór de implementatie.
-- [ ] Een resetprocedure vastleggen voor robot, fles, obstakels en beliefs.
-- [ ] Eén configuratie maken voor kaart, policies, start/doel, toleranties, time-outs en retrylimieten.
-- [ ] Een projectstartcheck maken voor configuratie, bridge en sensoren, zonder ongevraagde beweging of training.
-- [ ] Per run een log schrijven met instellingen, acties, waarnemingen, succes/falen en reden.
+- [ ] De opdracht loopt van begin tot eind in het appartement in Webots.
+- [ ] De robot neemt de fles zelf waar (grounding), maakt zelf een plan en controleert elke stap tijdens de uitvoering.
+- [ ] We tonen minstens één herstel wanneer iets niet meer klopt.
+- [ ] Elke koppeling tussen twee onderdelen staat op één plaats in de code.
 
-**Controle:** twee resets geven dezelfde beginstaat. Eén commando controleert de verbinding en schrijft een log.
+Met een handgeschreven probleembestand of zonder controle tijdens de uitvoering is het maximaal 14 tot 15.
 
-## P3. Positie en referentiekaders
+Voor 16 tot 20 op **begrip**, per koppeling:
 
-- [ ] De bekende beginplaats koppelen aan de werkelijke robotpose; automatische lokalisatie vanaf een onbekende start is voorlopig niet vereist.
-- [ ] Wereld-, plaats-, robot-, camera- en armframes vastleggen, inclusief eenheden en rotatierichting.
-- [ ] Relatieve edge-hints en odometrie op één korte rit controleren; scene-tree-poses als meetreferentie onderscheiden van robotwaarnemingen.
-- [ ] Criteria voor aankomst kiezen: afstand, richting en waar beschikbaar een herkenbaar anker.
-- [ ] Bij te grote positieonzekerheid stoppen of opnieuw lokaliseren; de geplande plaats niet automatisch als bereikt registreren.
+- [ ] We kunnen zeggen wat er doorgegeven wordt, waarom in die vorm, en welk alternatief we niet kozen.
+- [ ] We kunnen bij een fout zeggen welke laag ze veroorzaakt en waarom die laag ze moet herstellen.
 
-**Controle:** heen-en-terugrit met geschatte pose, gemeten fout en correcte actuele kaartplaats in het log.
+Praktisch:
 
-## P4. A* voor routes
+- Verslag: maximaal 10 pagina's, lettergrootte 11.
+- Presentatie: ongeveer 20 minuten, plus 10 minuten vragen.
+- Deadline: de vrijdag voor het examen. De lector kondigt dit aan op Toledo, met een Excel om een tijdslot te kiezen.
 
-Er bestaat al routeplanning: `isfr/knowledge/topology.py::route` gebruikt uniform-cost search, vergelijkbaar met Dijkstra. De A* uit oefening 06 plant symbolische acties, geen rijroute. De bestaande routeplanner blijft onze referentie; de nieuwe A* moet daadwerkelijk door de projectnavigatie worden gebruikt.
+## Stap 0. Voorbereiding
 
-- [ ] Routes, kosten en onderzochte nodes van de bestaande planner vastleggen.
-- [ ] A* in eigen projectcode implementeren op dezelfde plaatsen, verbindingen, afstandskosten en blokkades.
-- [ ] Een geldige heuristiek kiezen en uitleggen. Mogelijkheid: vooraf berekende kortste afstanden naar het doel in de kaart zonder tijdelijke blokkades. Die blijven ondergrenzen wanneer alleen verbindingen worden geblokkeerd; bij veranderde kaart/kosten opnieuw berekenen.
-- [ ] Niet zomaar Euclidische afstand gebruiken op ongecontroleerde samengestelde relatieve poses. `h=0` is een correcte referentie, maar biedt geen heuristisch voordeel.
-- [ ] Start=doel, gewone route, omweg, volledige afsluiting en vrijmaken van een blokkade testen.
-- [ ] Routekosten vergelijken met uniform-cost search; gelijkwaardige routes mogen verschillen. Voorbewerkingstijd en zoektijd apart rapporteren.
-- [ ] A* aansluiten op de uitvoerende navigatie én op herplanning; gekozen route in het log tonen.
+- [x] De nieuwste cursusversie nakijken op KU Leuven GitLab (23 december 2026). De laatste versie is van 16 november en stopt bij week 7. `isfr.execution` is niet gepubliceerd en de map `project/` is leeg. Onze map `isfr/` is gelijk aan die van de docent. We maken de uitvoerder dus zelf.
+- [ ] Voor de start van stap 1 nog eens kijken of er iets nieuws staat: `git ls-remote https://gitlab.kuleuven.be/u0129795/isfr2627.git`. Begint de code nog met `7347dd4`, dan is er niets veranderd.
+- [ ] De website en Toledo nakijken voor de volledige rubriek, de deadline en het tijdslot.
+- [x] `placement-policy.zip` en `docking-policy.zip` bewaren. Kopie in `~/Documents/isfr-policies-backup-2026-12-23/` en in de bibliotheek van dit Claude-project. Git negeert ze nog altijd.
+- [ ] Bij het inleveren de twee policies meegeven, anders werkt het project niet op een andere pc.
+- [x] Een projectkopie van `isfr_apartment.wbt` maken (`webots/worlds/project_apartment.wbt`), met de robot op `sofa2_place`. In de cursuswereld staat hij 1,3 m van die plaats.
 
-**Controle:** dezelfde minimale routekosten als de referentie, geldige edges en correct “geen route” bij afsluiting. Een los A*-demo-script volstaat niet.
+## Stap 1. De hele keten zonder Webots
 
-## P5. Eerst rijden zonder extra obstakels
+- [x] Eén instellingenbestand: startplaats, dranken in volgorde van voorkeur, persoon, afleverplaats en geblokkeerde verbindingen.
+- [x] Kaart en waarnemingen laden, en het planningsprobleem automatisch laten maken met `isfr.planning`.
+- [x] `fetch` uit oefening 07 inladen en uitklappen naar losse stappen.
+- [x] Uitvoerder: voorwaarden controleren, skill uitvoeren, en effecten pas na succes opslaan.
+- [x] Bij een fout de kennis aanpassen en een nieuw plan maken, met een maximum aantal pogingen.
+- [x] Logboek per run in `project/runs/`: stap, resultaat, reden en nieuw plan. Git negeert die map, dus bewaar logs voor het verslag apart.
+- [x] Tests met nagebootste skills: alles lukt, doorgang dicht, fles weg, greep mislukt, geen plan mogelijk.
 
-- [ ] Eén korte edge rijden met de bestaande `go-to`-policy en aankomst controleren.
-- [ ] Een route van meerdere edges rijden met gecontroleerde overgangen tussen kaartplaatsen.
-- [ ] Een bocht en een deuropening afzonderlijk testen.
-- [ ] Van de startplaats naar de gekozen tafel en terug rijden, nog zonder grijpen.
-- [ ] Time-out, verloren verbinding en ongeldige sensormeting afhandelen door te stoppen met een foutreden.
+**Klaar als:** één commando de hele opdracht naspeelt en de vijf tests slagen.
 
-**Controle:** heen en terug zonder handmatige correcties of botsingen; de kaartplaats volgt de daadwerkelijke uitvoering.
+**Let op:** start nooit twee programma's met de planner tegelijk vanuit dezelfde map, bijvoorbeeld de tests tijdens een demo. Fast Downward schrijft altijd naar `output.sas` in die map, en dan mislukt soms een plan.
 
-## P6. Uitwijken en verdergaan
+## Stap 2. Rijden in Webots
 
-`go-to` bevat al lokale obstakelafhandeling. `navigate-to` kan een edge blokkeren en een alternatief zoeken. Eerst testen wat werkt; alleen ontbrekende integratie toevoegen.
+- [x] Eén verbinding rijden met `go-to` en de aankomst vergelijken met de echte positie: `python -m project.drive sofa2_place corridor_opening`. Vijf van de vijf ritten slagen, 6 tot 9 cm en 1 tot 3° naast het doel.
+- [ ] Na het vertrek schuurt de robot nog langs de fauteuil bij `sofa2_place`. Beslissen of dat mag, of een andere startplaats kiezen.
+- [x] `sofa2_place` naar `worktop_place` rijden en de afwijking per plaats noteren: `python -m project.drive sofa2_place worktop_place`. Zes ritten na elkaar geslaagd, 75 tot 84 s, 5 tot 9 cm en 8 tot 9° naast het doel.
+- [x] De afwijking mag niet optellen: elk doel wordt nu gemeten vanaf de plaats op de kaart, niet vanaf waar de robot stopte. De wielen zelf weken 1 tot 6 cm af, dus bijstellen met de laser is nog niet nodig.
+- [x] Twee live vensters: wat de robot denkt, en de echte wereld (`python -m project.view`).
+- [x] De uitvoerder uit stap 1 de echte `navigate-to` laten gebruiken: `python -m project.main --webots`. Sinds stap 4 is niets meer nagebootst.
+- [x] **Herstel 1:** een doos in de keukendeur (`--fault kitchen`). De robot leert dat de deur dicht is, maakt een nieuw plan en haalt de andere fles.
+- [ ] Omweg via `round_table_place` in Webots. De robot kiest hem wel, maar met een doos in de keuken blijft er te weinig plaats over. Zou lukken met een stoel aan de kant in onze kopie van de wereld. In de nagebootste wereld werkt de omweg.
+- [ ] Alle wegen naar de keuken dicht: de robot stopt en meldt waarom.
 
-- [ ] Een klein obstakel met vrije passage naast het traject plaatsen.
-- [ ] Lidar/depth, robotbreedte en marge gebruiken om vrije passage te beoordelen.
-- [ ] Controleren dat lokale besturing om het obstakel rijdt en naar het oorspronkelijke doel verdergaat.
-- [ ] Een deuropening volledig blokkeren en kort vertragen onderscheiden van vastlopen; een begrensde detectietijd vastleggen.
-- [ ] Een bevestigde geblokkeerde edge markeren en met A* een alternatief zoeken vanuit een betrouwbaar bekende plaats.
-- [ ] Terugrijden naar de vorige plaats alleen uitvoeren als dat traject vrij is; niet blind achteruitrijden bij onzekerheid.
-- [ ] Een begrensde wacht-/retrystrategie voor tijdelijke obstakels maken; oscilleren en herhaald dezelfde mislukte route kiezen voorkomen.
-- [ ] Bij volledig afgesloten routes correct stoppen. Na vrijmaken alleen hervatten met bijgewerkte waarneming/blokkadestatus.
+**Klaar als:** heenrit, omweg en nette stop alle drie in een log staan.
 
-**Controle:** klein obstakel → uitwijken; dichte doorgang → omweg; geen alternatief → nette stop. Geen valse aankomst.
+## Stap 3. De fles zien
 
-## P7. De fles echt waarnemen
+- [x] Een bestaand YOLO-model kiezen en downloaden. `yolo11n.pt` staat in `project/models/`. Git negeert het, dus lever het apart in.
+- [x] Het hoofd naar het werkblad richten en de fles herkennen in het camerabeeld.
+- [x] Met de dieptecamera de positie van de fles berekenen en vergelijken met de echte positie.
+- [x] De waarneming met `ground()` in de kennisgraaf zetten, zonder dubbele flessen.
+- [x] **Herstel 2:** de fles weghalen. De robot ziet ze niet, past zijn kennis aan en kiest een andere fles.
 
-- [ ] Hoofd/camera naar de gekozen tafel laten kijken; de fles moet werkelijk in beeld zijn.
-- [ ] Een bestaand objectdetectiemodel aansluiten; geen eigen detectortraining voorzien.
-- [ ] Detecties filteren op klasse, confidence en bruikbare afstand; thresholds via opgeslagen beelden controleren.
-- [ ] Diepte of een andere gedocumenteerde meetmethode gebruiken voor de 3D-objectpositie; een bounding box alleen is onvoldoende.
-- [ ] Camera-offsets, hoofdstand en torsohoogte meenemen in de transformatie naar robot-/plaatsframe.
-- [ ] Dezelfde fles over meerdere frames herkennen zonder telkens een nieuw object in de kennisgraaf aan te maken.
-- [ ] Flesinhoud apart vastleggen: visueel `Bottle` is niet automatisch bier of water.
-- [ ] Eén CLI-/tekstopdracht aan drankje en ontvanger koppelen; spraak en gezichtsherkenning zijn niet nodig voor de eerste versie.
-- [ ] Bij geen detectie een beperkt aantal extra kijkposes proberen; daarna stoppen zonder op een verzonnen positie te grijpen.
-- [ ] Vooraf geladen oefenbeliefs onderscheiden van actuele waarnemingen en verouderde beliefs bijwerken.
+**Klaar als:** de fles met een gemeten afwijking in de kennisgraaf staat, en een leeg werkblad geen fles oplevert.
 
-**Controle:** detectie-overlay en gemeten 3D-afwijking bewaren; juiste object/plaats in de kennisgraaf. Een lege tafel geeft geen succesvolle detectie.
+## Stap 4. Pakken en neerzetten
 
-## P8. Basis positioneren
+Dit is het moeilijkste deel. Het mag parallel met stap 2 en 3, in een kleine testwereld.
 
-De catalogus bevat nog geen gekoppelde implementatie voor `place-base-for`, `reach-to`, `hand-over`, `ik-solve` en `detect`. Bestaande IK-, detectie- en policybouwstenen hergebruiken waar mogelijk; geen nieuwe lange training zonder aantoonbare noodzaak.
+- [x] De grijper een bierfles laten vastnemen die al tussen de vingers staat, en optillen.
+- [x] `reach-to`: met de bestaande IK eerst naar een punt voor de fles, daarna recht naar de fles.
+- [x] Controleren dat de arm onderweg niets raakt.
+- [x] `place-base-for`: kiest een afstand waarop de arm volgens het model past.
+- [ ] Die keuze vergelijken met onze placement-policy en met `sample_placement`. Dat is nog niet gedaan.
+- [x] Na het grijpen controleren dat de fles echt meekomt.
+- [x] Een stuk rijden met de fles vast. `go-to` vouwt de arm altijd eerst in, en met een fles draait de pols 1,2 rad extra zodat ze niet tegen de romp stoot.
+- [x] `hand-over`: de fles op de salontafel zetten, loslaten en controleren dat ze blijft staan.
 
-- [ ] Placement- en dockingpolicy met waargenomen object-/tafelgeometrie aansluiten op een projectspecifieke `place-base-for`-skill.
-- [ ] Observatievorm en referentiekaders controleren vóór de policy wordt aangeroepen.
-- [ ] Bereikbaarheid en obstakelmarge opnieuw controleren op de werkelijk bereikte pose.
-- [ ] Bij onbereikbaarheid begrensd opnieuw positioneren of falen; de arm niet blind laten doorgaan.
+**Klaar als:** pakken, rijden en neerzetten elk drie keer na elkaar lukken. Dat klopt voor de laatste drie volledige ritten (gewoon, keukendeur dicht, gewoon).
 
-**Controle:** meerdere gecontroleerde starts bij dezelfde tafel leveren een bereikbare pose of een correcte foutmelding op. Een klein IK-residu is nog geen succesvolle greep.
+## Stap 5. Alles samen
 
-## P9. Reiken, grijpen en vervoeren
+- [x] De volledige opdracht met één commando, zonder ingrijpen.
+- [x] Dezelfde opdracht met herstel 1.
+- [x] Dezelfde opdracht met herstel 2, als stap 3 klaar is.
+- [x] Elke demo drie keer uitvoeren en noteren wat lukt en wat niet. 12 van 12 met de laatste code, zie `project/UITLEG.md` stuk 9 (ook de mislukte ritten van ervoor).
+- [x] Een video opnemen van een goede run, als reserve voor de presentatie. Staat in `project/runs/video/` (niet in git, dus zelf ergens bewaren).
+- [ ] README met installatie en het democommando. Iemand anders uit de groep test die op een schone kopie.
 
-- [ ] De beschikbare IK-solver aansluiten op het waargenomen grijpdoel en een geschikte grijporiëntatie.
-- [ ] Joint limits, tafel, robotlichaam en obstakels meenemen voor het hele armtraject; een vrij eindpunt alleen is onvoldoende.
-- [ ] Eerst een pre-grasp-pose bereiken met geopende grijper, daarna de laatste gecontroleerde nadering uitvoeren.
-- [ ] Werkelijke jointstanden en afstand tot het doel monitoren; time-out of contactprobleem als falen melden.
-- [ ] Bestaande grasp-skill aansluiten; grijperstand/contact als eerste indicatie controleren.
-- [ ] Een lift-test uitvoeren: de fles moet daadwerkelijk met de grijper meegaan. Stilgevallen vingers alleen bewijzen geen vastgehouden fles.
-- [ ] `holding` pas toevoegen na bevestiging en `object-at` bij de bron na oppakken verwijderen.
-- [ ] Een draaghouding kiezen die de fles behoudt en past bij de gebruikte navigatiemarge.
-- [ ] Controleren of de automatische tuck-beweging van `go-to` geschikt is met een fles; zo nodig een projectadapter voor draagmodus maken.
-- [ ] Een korte rit met fles uitvoeren; objectverlies detecteren, stoppen en beliefs corrigeren.
+## Stap 6. Verslag en presentatie
 
-**Controle:** fysieke greep, lift en korte rit zonder objectverlies. Lege greep of gevallen fles geeft geen valse successtatus.
+- [ ] Na elke stap meteen een halve pagina schrijven: wat, waarom, en welk alternatief niet.
+- [ ] Het schema met de vijf koppelingen en een echt voorbeeld van een fout, van oorzaak tot herstel.
+- [ ] De metingen, ook de mislukte.
+- [ ] Verslag afwerken en controleren op 10 pagina's, lettergrootte 11.
+- [ ] Presentatie van 20 minuten, met demo of video.
+- [ ] Elkaar vragen stellen: iedereen moet elke koppeling kunnen uitleggen.
 
-## P10. Werkelijk afleveren
+## Bewust niet
 
-- [ ] Met de fles naar de vaste ontvangerplaats rijden en werkelijke aankomst controleren.
-- [ ] De in P2 gekozen afleverbeweging implementeren met gecontroleerd uitstrekken/neerzetten en grijper openen.
-- [ ] Bevestigen dat de fles bij de ontvanger/afleverplek terechtkwam en niet nog vastzit of op de vloer ligt.
-- [ ] `has` of het passende afleverpredicaat alleen na die bevestiging toevoegen; `holding` en gripperstatus actualiseren.
-
-**Controle:** fysiek waarneembare aflevering; alleen `release` aanroepen telt niet als bewijs.
-
-## P11. Eén volledige opdracht, eerst losse skills en daarna fetch
-
-- [ ] Registry en kennisgraaf in het projectstartpunt laden; ontbrekende implementaties bij opstarten melden.
-- [ ] Met echte beginbeliefs een primitief plan maken en elke stap met juiste IRIs/argumenten uitvoeren.
-- [ ] Vóór elke stap preconditions controleren; na afloop alleen bevestigde effects verwerken.
-- [ ] Bij mislukking stoppen, actuele toestand bewaren en indien zinvol begrensd herplannen; geen oude succeseffects overnemen.
-- [ ] Eén complete levering zonder handmatige tussencommando's uitvoeren.
-- [ ] Daarna dezelfde opdracht met `fetch` plannen, uitklappen en via dezelfde uitvoerder laten uitvoeren.
-- [ ] Tijdens de levering een obstakel toevoegen en controleren dat uitwijken/herrouteren de opdracht correct voortzet.
-
-**Controle:** één startcommando leidt tot echte aflevering of een duidelijke correcte foutstatus. Primitive-plan en fetch gebruiken dezelfde gecontroleerde skills.
-
-### Cleanup wanneer hergebruik concreet wordt
-
-- [ ] Alleen werkelijk gedeelde functies uit oefen-CLI's losmaken; importeren start geen training of beweging.
-- [ ] Eén afspraak voor IRIs, frames, eenheden, skillresultaten en configuratie gebruiken.
-- [ ] Dubbele projectcode en tijdelijke debugprints opruimen; meetlogs behouden.
-- [ ] Betrokken tests na refactors herhalen; geen volledige retraining bij alleen een codeverplaatsing.
-
-## P12. Demonstraties en oplevering
-
-- [ ] Normale levering vanaf de vaste beginstaat testen.
-- [ ] Levering vanaf een tweede bekende startplaats in hetzelfde appartement testen.
-- [ ] Klein obstakel onderweg: uitwijken en levering afmaken.
-- [ ] Afgesloten doorgang met alternatief: A* kiest een omweg en levering wordt afgemaakt.
-- [ ] Alle routes afgesloten: begrensd stoppen met de juiste reden.
-- [ ] Fles afwezig: geen verzonnen detectie of levering.
-- [ ] Lege greep of objectverlies: beliefs corrigeren en niet vals afleveren.
-- [ ] Ieder kernscenario driemaal vanaf reset uitvoeren als interne controle, geen officiële slaagdrempel. Per run fysiek succes, duur, botsingen, herplanningen en faalreden bewaren.
-- [ ] Bij mislukking de oorzaak onderzoeken en de betrokken proef opnieuw uitvoeren; een eenmalig succes niet als algemene betrouwbaarheid presenteren.
-- [ ] Kort architectuuroverzicht schrijven: sensoren → detectie → kennis → symbolisch plan → route → skills → terugkoppeling.
-- [ ] A*, lokale obstakelvermijding en symbolische planning apart uitleggen; aantonen waar ze in de uitvoering worden gebruikt.
-- [ ] Geleerde versus klassieke/gegeven onderdelen en aannames over startpositie, inhoud en ontvanger toelichten.
-- [ ] Echte resultaten en beperkingen in het korte verslag opnemen; gewone levering en uitwijk-/omwegscenario voor de presentatie voorbereiden.
-- [ ] README met installatie, wereld, start/reset, policybestanden en één democommando afwerken.
-- [ ] Ruff en relevante tests draaien; algemene testreeks uitvoeren en resterende afwijkingen verklaren.
-- [ ] Vanaf een verse start alleen de README volgen, de demo uitvoeren en de definitieve code/configuratie/modellen bewaren.
-
-**Einddoel:** één reproduceerbare fetch-robot in hetzelfde appartement die een drankje werkelijk aflevert, bij obstakels uitwijkt of herrouteert, en bij onmogelijke uitvoering eerlijk stopt.
-
-**Optioneel na de eerste complete keten:** meerdere drankjes/personen, uitgebreidere voorkeuren, spraak, onbekende startpositie of andere werelden. Deze uitbreidingen blokkeren de eerste versie niet.
+- **Eigen A\*-routezoeker over de kaart.** Niet gevraagd. (Sinds stap 5 zoekt de robot wel met A\* langs meubels, over wat hij op dat moment ziet.) De docent levert al een routezoeker die altijd de kortste weg vindt. Op deze kaart hebben 19 van de 22 verbindingen zelfs geen alternatief.
+- **Nieuwe policies trainen**, tenzij een meting toont dat het nodig is.
+- **Spraak, gezichtsherkenning, een onbekende startplaats of meerdere bestellingen.** Pas na stap 5, als er tijd over is.
+- **De waterfles.** Die is 8,8 cm breed. De grijper is een type van 8,5 cm.
+- **De ene test die nog faalt** (`test_backend_passes_the_gymnasium_checker`). Die gaat over de trainingsomgeving, niet over het uitvoeren van een opdracht. De andere 524 tests slagen.

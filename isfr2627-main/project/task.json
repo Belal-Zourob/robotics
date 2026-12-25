@@ -1,0 +1,7 @@
+{
+  "start": "sofa2_place",
+  "drinks": ["worktop_place-bottle-1", "dining_table_place-bottle-1"],
+  "person": "ann",
+  "place": "coffee_table_place",
+  "blocked": []
+}
